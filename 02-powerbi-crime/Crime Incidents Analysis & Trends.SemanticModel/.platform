@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Crime Incidents Analysis & Trends"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6f885ca7-c987-4520-bcc2-51ea6a37205e"
+  }
+}

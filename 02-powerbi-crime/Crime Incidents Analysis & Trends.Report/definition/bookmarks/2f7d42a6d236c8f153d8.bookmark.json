@@ -1,0 +1,55 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json",
+  "displayName": "Reset Filters page 2",
+  "name": "2f7d42a6d236c8f153d8",
+  "options": {
+    "targetVisualNames": [
+      "b3cfb38a5bb3430c2056"
+    ],
+    "preserveNewVisualVisibility": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "1ec644d449e5c7d958ca",
+    "sections": {
+      "1ec644d449e5c7d958ca": {
+        "filters": {
+          "byExpr": [
+            {
+              "name": "38cff37f2b3ea665c79c",
+              "type": "Categorical",
+              "expression": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "crime_incidents_messy"
+                    }
+                  },
+                  "Property": "Ofiicer Name"
+                }
+              },
+              "howCreated": 1
+            },
+            {
+              "name": "8ca97e7a7c584813ca71",
+              "type": "Categorical",
+              "expression": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "crime_incidents_messy"
+                    }
+                  },
+                  "Property": "suspect_gender"
+                }
+              },
+              "howCreated": 1
+            }
+          ]
+        },
+        "visualContainers": {}
+      }
+    },
+    "objects": {}
+  }
+}

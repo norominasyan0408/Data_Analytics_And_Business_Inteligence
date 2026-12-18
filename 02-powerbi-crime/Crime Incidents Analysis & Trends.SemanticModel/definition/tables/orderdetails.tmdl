@@ -1,0 +1,64 @@
+table orderdetails
+	lineageTag: 1595cb91-bc16-48d6-9881-0bd7252ace34
+
+	column orderNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 60e377fb-789e-4eb6-b10c-676d9c50888e
+		summarizeBy: none
+		sourceColumn: orderNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column productCode
+		dataType: string
+		lineageTag: df2f9019-5c18-42b8-b87a-870426170735
+		summarizeBy: none
+		sourceColumn: productCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantityOrdered
+		dataType: int64
+		formatString: 0
+		lineageTag: 3772ea11-97ad-486e-9ae2-5b9e5fe3a99c
+		summarizeBy: sum
+		sourceColumn: quantityOrdered
+
+		annotation SummarizationSetBy = Automatic
+
+	column priceEach
+		dataType: double
+		lineageTag: 682f4a1a-2380-4cc1-84ab-eb801bd0c505
+		summarizeBy: sum
+		sourceColumn: priceEach
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column orderLineNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: fdf6b322-7fda-4098-a875-f1aaacaf7362
+		summarizeBy: sum
+		sourceColumn: orderLineNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	partition orderdetails = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("3.252.97.149", "classicmodels", [ReturnSingleDatabase=true]),
+				    classicmodels_orderdetails = Source{[Schema="classicmodels",Item="orderdetails"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(classicmodels_orderdetails,{"classicmodels.orders", "classicmodels.products"})
+				in
+				    #"Removed Columns"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

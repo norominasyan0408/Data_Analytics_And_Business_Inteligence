@@ -1,0 +1,110 @@
+table orders
+	lineageTag: 7672532e-23ac-4fee-ae42-cd59cc886b34
+
+	column orderNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: d9954d26-23b2-4159-a6e7-1103bd36f665
+		summarizeBy: none
+		sourceColumn: orderNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column orderDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fd76899e-3ec3-4333-b450-d7f570124092
+		summarizeBy: none
+		sourceColumn: orderDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column requiredDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1a052aa1-3243-4005-8cd0-76d1e73eca5f
+		summarizeBy: none
+		sourceColumn: requiredDate
+
+		variation Variation
+			isDefault
+			relationship: 5599be2d-200e-41ba-98bf-3cce52c0e06e
+			defaultHierarchy: LocalDateTable_179c052e-5a58-4c4d-afec-cba1fd427bac.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column shippedDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 429fcaa5-903a-4d35-b4c2-48f03a7123b4
+		summarizeBy: none
+		sourceColumn: shippedDate
+
+		variation Variation
+			isDefault
+			relationship: dfedaa96-39c1-4b8e-9ce7-ae852cac7973
+			defaultHierarchy: LocalDateTable_6a77868c-f025-4419-bcef-8575c796ff6c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column status
+		dataType: string
+		lineageTag: ed9980d3-362d-4344-b005-5ad0f7ee97c9
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column comments
+		dataType: string
+		lineageTag: a4b03a0e-5d6f-4dc3-a0c5-4299d7303a1f
+		summarizeBy: none
+		sourceColumn: comments
+
+		annotation SummarizationSetBy = Automatic
+
+	column customerNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 56907152-304f-4fd0-9714-513ac0597429
+		summarizeBy: none
+		sourceColumn: customerNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Delivery Status' =
+			
+			SWITCH (
+			    TRUE (),
+			    orders[status] = "Cancelled", "Cancelled",
+			    ISBLANK ( orders[shippedDate] ), "Pending",
+			    orders[shippedDate] <= orders[requiredDate], "On Time",
+			    "Delayed"
+			)
+		lineageTag: e23ce358-775f-4d15-8b65-ae3be15f781a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition orders = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("3.252.97.149", "classicmodels", [ReturnSingleDatabase=true]),
+				    classicmodels_orders = Source{[Schema="classicmodels",Item="orders"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(classicmodels_orders,{"classicmodels.orderdetails", "classicmodels.customers"})
+				in
+				    #"Removed Columns"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

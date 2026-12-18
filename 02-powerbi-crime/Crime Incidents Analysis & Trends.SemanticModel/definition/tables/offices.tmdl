@@ -1,0 +1,91 @@
+table offices
+	lineageTag: 9fd2f358-268e-4ca6-a6c3-7b8db2371648
+
+	column officeCode
+		dataType: string
+		lineageTag: faed0b8c-fa73-40ba-9b5e-ccf9d8809065
+		summarizeBy: none
+		sourceColumn: officeCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: c64c8152-1537-439e-bf6f-ec6674a3ab8c
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column phone
+		dataType: string
+		lineageTag: 40b1b222-5e7e-4d55-8967-e559a6cc8b47
+		summarizeBy: none
+		sourceColumn: phone
+
+		annotation SummarizationSetBy = Automatic
+
+	column addressLine1
+		dataType: string
+		lineageTag: d855f1c9-03b7-44eb-9bf0-dc3bdb45f576
+		summarizeBy: none
+		sourceColumn: addressLine1
+
+		annotation SummarizationSetBy = Automatic
+
+	column addressLine2
+		dataType: string
+		lineageTag: 997ffac0-7ae7-4e5a-88e8-912231f6bce6
+		summarizeBy: none
+		sourceColumn: addressLine2
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 5c18073e-51d9-40e4-b13d-c15d00a8f059
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: fd2de3d9-1153-48bf-bd84-016030b2c259
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column postalCode
+		dataType: string
+		lineageTag: 0a44a356-ef7e-4469-89ff-3cfe1fe985d9
+		summarizeBy: none
+		sourceColumn: postalCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column territory
+		dataType: string
+		lineageTag: ae97f334-c9ca-41ce-859f-38491af0f35c
+		summarizeBy: none
+		sourceColumn: territory
+
+		annotation SummarizationSetBy = Automatic
+
+	partition offices = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("3.252.97.149", "classicmodels", [ReturnSingleDatabase=true]),
+				    classicmodels_offices = Source{[Schema="classicmodels",Item="offices"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(classicmodels_offices,{"classicmodels.employees"})
+				in
+				    #"Removed Columns"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

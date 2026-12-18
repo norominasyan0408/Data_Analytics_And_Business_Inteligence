@@ -1,0 +1,62 @@
+table payments
+	lineageTag: cd00de19-3d62-4b4c-9975-e357980cb2d5
+
+	column customerNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 6499b3f6-e0c2-4ebf-8d73-2009ad015728
+		summarizeBy: none
+		sourceColumn: customerNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column checkNumber
+		dataType: string
+		lineageTag: 4c66a67d-4a2a-47f7-8379-bba1a54fd60d
+		summarizeBy: none
+		sourceColumn: checkNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column paymentDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ac443417-3f97-4271-a21c-8074acc940b2
+		summarizeBy: none
+		sourceColumn: paymentDate
+
+		variation Variation
+			isDefault
+			relationship: ebf3dc17-3531-4ab5-baac-5159591b06ac
+			defaultHierarchy: LocalDateTable_aadf6149-7ad3-455d-9d08-cd023ec01b8e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column amount
+		dataType: double
+		lineageTag: 428a53bd-2c33-42d0-b83b-9397beec7235
+		summarizeBy: sum
+		sourceColumn: amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition payments = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("3.252.97.149", "classicmodels", [ReturnSingleDatabase=true]),
+				    classicmodels_payments = Source{[Schema="classicmodels",Item="payments"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(classicmodels_payments,{"classicmodels.customers"})
+				in
+				    #"Removed Columns"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

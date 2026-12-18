@@ -1,0 +1,460 @@
+table crime_incidents_messy
+	lineageTag: 3ee4566e-aec5-4eb0-a979-0d04286cf67a
+
+	measure 'Total Incidents' = DISTINCTCOUNT('crime_incidents_messy'[incident_id])
+		formatString: 0
+		lineageTag: 536db2c8-ad88-485e-9cf7-0aa0ab118426
+
+	measure 'Total Arrests' = SUM('crime_incidents_messy'[num_arrests])
+		formatString: 0
+		lineageTag: 4955ba7c-86ea-4eb3-8792-9150b4b6c963
+
+	measure 'Arrest Rate %' = DIVIDE([Total Arrests], [Total Incidents])
+		lineageTag: 83c94c67-964a-42eb-a86c-03e493b4f766
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Property Loss' = SUM('crime_incidents_messy'[property_loss_usd])
+		lineageTag: 93d90efb-6649-4b14-8c0f-9f34efbc5a29
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Case Closure Rate %' =
+			
+			VAR ClosedIncidents =
+			    CALCULATE (
+			        [Total Incidents],
+			        'crime_incidents_messy'[case_status] IN { "closed", "resolved" }
+			    )
+			RETURN
+			DIVIDE ( ClosedIncidents, [Total Incidents] )
+		lineageTag: ad517200-1156-4009-9b49-71ea4d51ee85
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Armed Incidents %' = DIVIDE(CALCULATE([Total Incidents], 'crime_incidents_messy'[weapon_used] <> "None"), [Total Incidents])
+		lineageTag: ddb5c6e1-cf42-4f8a-be0c-b32e3aca8c87
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Property Loss' = AVERAGE('crime_incidents_messy'[property_loss_usd])
+		lineageTag: f2beda2e-8b93-44c9-9e97-c094424a9615
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Officers' = DISTINCTCOUNT('crime_incidents_messy'[officer_id])
+		formatString: 0
+		lineageTag: 7dd647be-1995-4f63-96fb-b827088194fb
+
+	measure 'Avg Incidents per Officer' = DIVIDE([Total Incidents], [Total Officers])
+		lineageTag: 79cee888-554e-4f2d-8806-37fd31c17444
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Online Reported %' = DIVIDE(CALCULATE([Total Incidents], 'crime_incidents_messy'[reported_online] = "YES"), [Total Incidents])
+		lineageTag: 73283ecd-7c65-4955-8783-7b8a8c5e462a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Open / Pending Cases' = CALCULATE([Total Incidents], 'crime_incidents_messy'[case_status] IN {"open", "pending", "under investigation"})
+		formatString: 0
+		lineageTag: fa326fe7-2888-4ecf-9374-9a74cf66ece9
+
+	column incident_id
+		dataType: string
+		lineageTag: 6a3838a3-99e8-43af-9798-7d928a10f0bf
+		summarizeBy: none
+		sourceColumn: incident_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column crime_type
+		dataType: string
+		lineageTag: 169f63c0-f764-41c4-b76d-85b8bb204ff5
+		summarizeBy: none
+		sourceColumn: crime_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column district
+		dataType: string
+		lineageTag: 44ddcf86-579f-446d-a3ff-bb2059e78ad6
+		summarizeBy: none
+		sourceColumn: district
+
+		annotation SummarizationSetBy = Automatic
+
+	column City-State
+		dataType: string
+		lineageTag: 83319bee-999d-470a-9406-075b27493677
+		summarizeBy: none
+		sourceColumn: City-State
+
+		annotation SummarizationSetBy = Automatic
+
+	column address
+		dataType: string
+		lineageTag: f18c62b8-af64-478b-954a-998b32437142
+		summarizeBy: none
+		sourceColumn: address
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitude
+		dataType: double
+		lineageTag: 7d933968-501f-41bd-a39f-f121650dcf8d
+		summarizeBy: sum
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column longitude
+		dataType: double
+		lineageTag: e93808c0-011a-41c1-af20-c5e6804d23fa
+		summarizeBy: sum
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column incident_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9497ef66-4d8f-425a-8a55-c73c7ae2f1b6
+		summarizeBy: none
+		sourceColumn: incident_datetime
+
+		variation Variation
+			isDefault
+			relationship: 24f5b5a0-678c-4ad6-859b-856aac90fe5a
+			defaultHierarchy: LocalDateTable_63f9196a-3300-4c68-90de-52df0a3e83ec.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column officer_id
+		dataType: string
+		lineageTag: 2fd01f4d-ea9a-4b4b-a2fd-a99d3e199156
+		summarizeBy: none
+		sourceColumn: officer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ofiicer Name'
+		dataType: string
+		lineageTag: 1b35d120-5958-4e30-ba89-2662847bbece
+		summarizeBy: none
+		sourceColumn: Ofiicer Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column badge_number
+		dataType: double
+		lineageTag: 882c415e-5b40-40f7-acaa-c2c750cfa984
+		summarizeBy: sum
+		sourceColumn: badge_number
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column suspect_id
+		dataType: string
+		lineageTag: f4346566-e0aa-46ff-9313-80aeecf0f733
+		summarizeBy: none
+		sourceColumn: suspect_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Suspect Name'
+		dataType: string
+		lineageTag: 4c26f0b6-5100-4c78-b052-c758f1afa121
+		summarizeBy: none
+		sourceColumn: Suspect Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column suspect_gender
+		dataType: string
+		lineageTag: 6dd8bf70-7c9a-43b0-a4df-cf4729662970
+		summarizeBy: none
+		sourceColumn: suspect_gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column suspect_race
+		dataType: string
+		lineageTag: 95b701d2-7415-4699-9c90-6eb8ecfba796
+		summarizeBy: none
+		sourceColumn: suspect_race
+
+		annotation SummarizationSetBy = Automatic
+
+	column victim_id
+		dataType: string
+		lineageTag: a4de7d9b-1728-44c9-b51b-8af450445a18
+		summarizeBy: none
+		sourceColumn: victim_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Victim Name'
+		dataType: string
+		lineageTag: 97e3620b-f96a-424f-9349-d759b5e50824
+		summarizeBy: none
+		sourceColumn: Victim Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column victim_gender
+		dataType: string
+		lineageTag: c8cb167e-b3d7-44cf-a3f2-a32575530dbc
+		summarizeBy: none
+		sourceColumn: victim_gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column victim_phone
+		dataType: string
+		lineageTag: df09ba54-ee97-4262-a6d1-ac9498487115
+		summarizeBy: none
+		sourceColumn: victim_phone
+
+		annotation SummarizationSetBy = Automatic
+
+	column weapon_used
+		dataType: string
+		lineageTag: 38aca904-f249-464d-bc29-9277a94e6d12
+		summarizeBy: none
+		sourceColumn: weapon_used
+
+		annotation SummarizationSetBy = Automatic
+
+	column severity
+		dataType: string
+		lineageTag: d8663554-c480-48f3-adc6-317b4b568a11
+		summarizeBy: none
+		sourceColumn: severity
+
+		annotation SummarizationSetBy = Automatic
+
+	column case_status
+		dataType: string
+		lineageTag: 02b63426-4925-476e-b4f8-970c24892315
+		summarizeBy: none
+		sourceColumn: case_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column resolution
+		dataType: string
+		lineageTag: 4dc985ec-77dd-462d-b555-15e154d575fe
+		summarizeBy: none
+		sourceColumn: resolution
+
+		annotation SummarizationSetBy = Automatic
+
+	column num_arrests
+		dataType: int64
+		lineageTag: 21c5260d-82af-48d4-8ae4-af1d2713dc0b
+		summarizeBy: sum
+		sourceColumn: num_arrests
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column property_loss_usd
+		dataType: double
+		lineageTag: 49c27127-2ace-45c8-b87b-a98d2fe9d707
+		summarizeBy: sum
+		sourceColumn: property_loss_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column reported_online
+		dataType: string
+		lineageTag: 791c7251-ad59-417a-87c6-ea66b03849c9
+		summarizeBy: none
+		sourceColumn: reported_online
+
+		annotation SummarizationSetBy = Automatic
+
+	column notes
+		dataType: string
+		lineageTag: ceb81cb3-a08e-4883-8f23-b7806904230a
+		summarizeBy: none
+		sourceColumn: notes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Custom
+		dataType: int64
+		formatString: 0
+		lineageTag: 7cedfe1d-3b04-4b59-9c6b-3dcddb634a02
+		summarizeBy: sum
+		sourceColumn: Custom
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Custom.1'
+		dataType: int64
+		formatString: 0
+		lineageTag: f7812b34-cac7-492f-8d1b-7c525e450123
+		summarizeBy: sum
+		sourceColumn: Custom.1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Name' = FORMAT('crime_incidents_messy'[incident_datetime], "dddd")
+		lineageTag: 7a7822a7-3f87-4b12-a006-46cefdb15fe3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Number' = WEEKDAY('crime_incidents_messy'[incident_datetime], 2)
+		formatString: 0
+		lineageTag: 522a66c7-3ddf-4eec-a205-7163b4e74e04
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hour = FORMAT('crime_incidents_messy'[incident_datetime], "HH:00")
+		lineageTag: e55d38ad-6759-4a44-89cd-a97849cb47ed
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition crime_incidents_messy = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\HP\OneDrive\Desktop\crime_incidents_messy.csv"),[Delimiter=",", Columns=33, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"incident_id", type text}, {"crime_type", type text}, {"district", type text}, {"city", type text}, {"state", type text}, {"address", type text}, {"latitude", type number}, {"longitude", type number}, {"incident_datetime", type text}, {"officer_id", type text}, {"officer_first_name", type text}, {"officer_last_name", type text}, {"badge_number", Int64.Type}, {"suspect_id", type text}, {"suspect_first_name", type text}, {"suspect_last_name", type text}, {"suspect_age", Int64.Type}, {"suspect_gender", type text}, {"suspect_race", type text}, {"victim_id", type text}, {"victim_first_name", type text}, {"victim_last_name", type text}, {"victim_age", Int64.Type}, {"victim_gender", type text}, {"victim_phone", type text}, {"weapon_used", type text}, {"severity", type text}, {"case_status", type text}, {"resolution", type text}, {"num_arrests", Int64.Type}, {"property_loss_usd", type text}, {"reported_online", type text}, {"notes", type text}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Changed Type", {"incident_id"}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Removed Duplicates",{{"crime_type", Text.Trim, type text}}),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Trimmed Text",{{"crime_type", Text.Proper, type text}}),
+				    #"Trimmed Text1" = Table.TransformColumns(#"Capitalized Each Word",{{"district", Text.Trim, type text}}),
+				    #"Capitalized Each Word1" = Table.TransformColumns(#"Trimmed Text1",{{"district", Text.Proper, type text}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Capitalized Each Word1","Cen","Central",Replacer.ReplaceText,{"district"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","Eas","East",Replacer.ReplaceText,{"district"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","Eastt","East",Replacer.ReplaceText,{"district"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2","Centraltral","Central",Replacer.ReplaceText,{"district"}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Replaced Value3","Nor","North",Replacer.ReplaceText,{"district"}),
+				    #"Replaced Value5" = Table.ReplaceValue(#"Replaced Value4","Northth","North",Replacer.ReplaceText,{"district"}),
+				    #"Replaced Value6" = Table.ReplaceValue(#"Replaced Value5","Mid","Midtown",Replacer.ReplaceValue,{"district"}),
+				    #"Replaced Value7" = Table.ReplaceValue(#"Replaced Value6","Sou","South",Replacer.ReplaceValue,{"district"}),
+				    #"Replaced Value8" = Table.ReplaceValue(#"Replaced Value7","Wes","West",Replacer.ReplaceValue,{"district"}),
+				    #"Trimmed Text2" = Table.TransformColumns(#"Replaced Value8",{{"city", Text.Trim, type text}}),
+				    #"Capitalized Each Word2" = Table.TransformColumns(#"Trimmed Text2",{{"city", Text.Proper, type text}}),
+				    #"Merged Columns" = Table.CombineColumns(#"Capitalized Each Word2",{"state", "city"},Combiner.CombineTextByDelimiter(":", QuoteStyle.None),"City-State"),
+				    #"Replaced Value9" = Table.ReplaceValue(#"Merged Columns",":","-",Replacer.ReplaceText,{"City-State"}),
+				    #"Trimmed Text3" = Table.TransformColumns(#"Replaced Value9",{{"address", Text.Trim, type text}}),
+				    #"Replaced Value10" = Table.ReplaceValue(#"Trimmed Text3",null,0,Replacer.ReplaceValue,{"latitude"}),
+				    #"Replaced Value11" = Table.ReplaceValue(#"Replaced Value10",null,0,Replacer.ReplaceValue,{"longitude"}),
+				    #"Replaced Value12" = Table.ReplaceValue(#"Replaced Value11","","N/A",Replacer.ReplaceValue,{"incident_datetime"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Replaced Value12",{{"incident_datetime", type datetime}}),
+				    #"Replaced Errors" = Table.ReplaceErrorValues(#"Changed Type1", {{"incident_datetime", null}}),
+				    #"Trimmed Text4" = Table.TransformColumns(#"Replaced Errors",{{"officer_id", Text.Trim, type text}, {"officer_first_name", Text.Trim, type text}}),
+				    #"Capitalized Each Word3" = Table.TransformColumns(#"Trimmed Text4",{{"officer_first_name", Text.Proper, type text}}),
+				    #"Trimmed Text5" = Table.TransformColumns(#"Capitalized Each Word3",{{"officer_last_name", Text.Trim, type text}}),
+				    #"Capitalized Each Word4" = Table.TransformColumns(#"Trimmed Text5",{{"officer_last_name", Text.Proper, type text}}),
+				    #"Merged Columns1" = Table.CombineColumns(#"Capitalized Each Word4",{"officer_last_name", "officer_first_name"},Combiner.CombineTextByDelimiter(" ", QuoteStyle.None),"Ofiicer Name"),
+				    #"Replaced Value13" = Table.ReplaceValue(#"Merged Columns1",null,0,Replacer.ReplaceValue,{"badge_number"}),
+				    #"Replaced Value14" = Table.ReplaceValue(#"Replaced Value13","","N/A",Replacer.ReplaceValue,{"suspect_id"}),
+				    #"Trimmed Text6" = Table.TransformColumns(#"Replaced Value14",{{"suspect_id", Text.Trim, type text}}),
+				    #"Merged Columns2" = Table.CombineColumns(#"Trimmed Text6",{"suspect_last_name", "suspect_first_name"},Combiner.CombineTextByDelimiter(" ", QuoteStyle.None),"Suspect Name"),
+				    #"Trimmed Text7" = Table.TransformColumns(#"Merged Columns2",{{"Suspect Name", Text.Trim, type text}}),
+				    #"Replaced Value15" = Table.ReplaceValue(#"Trimmed Text7","","N/A",Replacer.ReplaceValue,{"Suspect Name"}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Replaced Value15",{{"suspect_age", type text}}),
+				    #"Replaced Value16" = Table.ReplaceValue(#"Changed Type2","-","",Replacer.ReplaceText,{"suspect_age"}),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Replaced Value16",{{"suspect_age", Int64.Type}}),
+				    #"Trimmed Text8" = Table.TransformColumns(#"Changed Type3",{{"suspect_gender", Text.Trim, type text}}),
+				    #"Capitalized Each Word5" = Table.TransformColumns(#"Trimmed Text8",{{"suspect_gender", Text.Proper, type text}}),
+				    #"Replaced Value17" = Table.ReplaceValue(#"Capitalized Each Word5","F","Female",Replacer.ReplaceValue,{"suspect_gender"}),
+				    #"Replaced Value18" = Table.ReplaceValue(#"Replaced Value17","M","Male",Replacer.ReplaceValue,{"suspect_gender"}),
+				    #"Replaced Value19" = Table.ReplaceValue(#"Replaced Value18","","Unknown",Replacer.ReplaceValue,{"suspect_gender"}),
+				    #"Replaced Value20" = Table.ReplaceValue(#"Replaced Value19","N/A","Unknown",Replacer.ReplaceText,{"suspect_gender"}),
+				    #"Trimmed Text9" = Table.TransformColumns(#"Replaced Value20",{{"suspect_race", Text.Trim, type text}}),
+				    #"Capitalized Each Word6" = Table.TransformColumns(#"Trimmed Text9",{{"suspect_race", Text.Proper, type text}}),
+				    #"Replaced Value21" = Table.ReplaceValue(#"Capitalized Each Word6","","Unknown",Replacer.ReplaceValue,{"suspect_race"}),
+				    #"Replaced Value22" = Table.ReplaceValue(#"Replaced Value21","N/A","Unknown",Replacer.ReplaceText,{"suspect_race"}),
+				    #"Trimmed Text10" = Table.TransformColumns(#"Replaced Value22",{{"victim_id", Text.Trim, type text}}),
+				    #"Replaced Value23" = Table.ReplaceValue(#"Trimmed Text10","","N/A",Replacer.ReplaceValue,{"victim_id"}),
+				    #"Trimmed Text11" = Table.TransformColumns(#"Replaced Value23",{{"victim_first_name", Text.Trim, type text}}),
+				    #"Capitalized Each Word7" = Table.TransformColumns(#"Trimmed Text11",{{"victim_first_name", Text.Proper, type text}, {"victim_last_name", Text.Proper, type text}}),
+				    #"Trimmed Text12" = Table.TransformColumns(#"Capitalized Each Word7",{{"victim_last_name", Text.Trim, type text}}),
+				    #"Merged Columns3" = Table.CombineColumns(#"Trimmed Text12",{"victim_last_name", "victim_first_name"},Combiner.CombineTextByDelimiter(" ", QuoteStyle.None),"Victim Name"),
+				    #"Changed Type4" = Table.TransformColumnTypes(#"Merged Columns3",{{"victim_age", type text}}),
+				    #"Replaced Value24" = Table.ReplaceValue(#"Changed Type4","-","",Replacer.ReplaceText,{"victim_age"}),
+				    #"Changed Type5" = Table.TransformColumnTypes(#"Replaced Value24",{{"victim_age", Int64.Type}}),
+				    #"Trimmed Text13" = Table.TransformColumns(#"Changed Type5",{{"victim_gender", Text.Trim, type text}}),
+				    #"Capitalized Each Word8" = Table.TransformColumns(#"Trimmed Text13",{{"victim_gender", Text.Proper, type text}}),
+				    #"Replaced Value25" = Table.ReplaceValue(#"Capitalized Each Word8","","Unknown",Replacer.ReplaceValue,{"victim_gender"}),
+				    #"Replaced Value26" = Table.ReplaceValue(#"Replaced Value25","M","Male",Replacer.ReplaceValue,{"victim_gender"}),
+				    #"Replaced Value27" = Table.ReplaceValue(#"Replaced Value26","F","Female",Replacer.ReplaceValue,{"victim_gender"}),
+				    #"Replaced Value28" = Table.ReplaceValue(#"Replaced Value27","N/A","Unknown",Replacer.ReplaceText,{"victim_gender"}),
+				    #"Replaced Value29" = Table.ReplaceValue(#"Replaced Value28","","N/A",Replacer.ReplaceValue,{"victim_phone"}),
+				    #"Trimmed Text14" = Table.TransformColumns(#"Replaced Value29",{{"weapon_used", Text.Trim, type text}}),
+				    #"Capitalized Each Word9" = Table.TransformColumns(#"Trimmed Text14",{{"weapon_used", Text.Proper, type text}}),
+				    #"Replaced Value30" = Table.ReplaceValue(#"Capitalized Each Word9","","N/A",Replacer.ReplaceValue,{"weapon_used"}),
+				    #"Trimmed Text15" = Table.TransformColumns(#"Replaced Value30",{{"severity", Text.Trim, type text}}),
+				    #"Capitalized Each Word10" = Table.TransformColumns(#"Trimmed Text15",{{"severity", Text.Proper, type text}}),
+				    #"Replaced Value31" = Table.ReplaceValue(#"Capitalized Each Word10","1","Low",Replacer.ReplaceText,{"severity"}),
+				    #"Replaced Value32" = Table.ReplaceValue(#"Replaced Value31","2","Medium",Replacer.ReplaceText,{"severity"}),
+				    #"Replaced Value33" = Table.ReplaceValue(#"Replaced Value32","3","High",Replacer.ReplaceText,{"severity"}),
+				    #"Replaced Value34" = Table.ReplaceValue(#"Replaced Value33","4","Critical",Replacer.ReplaceValue,{"severity"}),
+				    #"Replaced Value35" = Table.ReplaceValue(#"Replaced Value34","Med","Medium",Replacer.ReplaceValue,{"severity"}),
+				    #"Replaced Value36" = Table.ReplaceValue(#"Replaced Value35","Crit","Critical",Replacer.ReplaceValue,{"severity"}),
+				    #"Replaced Value37" = Table.ReplaceValue(#"Replaced Value36","","N/A",Replacer.ReplaceValue,{"severity"}),
+				    #"Trimmed Text16" = Table.TransformColumns(#"Replaced Value37",{{"case_status", Text.Trim, type text}}),
+				    #"Capitalized Each Word11" = Table.TransformColumns(#"Trimmed Text16",{{"case_status", Text.Proper, type text}}),
+				    #"Replaced Value38" = Table.ReplaceValue(#"Capitalized Each Word11","","N/A",Replacer.ReplaceValue,{"case_status"}),
+				    #"Trimmed Text17" = Table.TransformColumns(#"Replaced Value38",{{"resolution", Text.Trim, type text}}),
+				    #"Lowercased Text" = Table.TransformColumns(#"Trimmed Text17",{{"resolution", Text.Lower, type text}}),
+				    #"Replaced Value40" = Table.ReplaceValue(#"Lowercased Text",null,0,Replacer.ReplaceValue,{"num_arrests"}),
+				    #"Replaced Value39" = Table.ReplaceValue(#"Replaced Value40","","n/a",Replacer.ReplaceValue,{"resolution"}),
+				    #"Changed Type6" = Table.TransformColumnTypes(#"Replaced Value39",{{"property_loss_usd", type number}}),
+				    #"Trimmed Text18" = Table.TransformColumns(#"Changed Type6",{{"reported_online", Text.Trim, type text}}),
+				    #"Uppercased Text" = Table.TransformColumns(#"Trimmed Text18",{{"reported_online", Text.Upper, type text}}),
+				    #"Replaced Value41" = Table.ReplaceValue(#"Uppercased Text","TRUE","YES",Replacer.ReplaceText,{"reported_online"}),
+				    #"Replaced Value42" = Table.ReplaceValue(#"Replaced Value41","FALSE","NO",Replacer.ReplaceText,{"reported_online"}),
+				    #"Replaced Value43" = Table.ReplaceValue(#"Replaced Value42","1","YES",Replacer.ReplaceText,{"reported_online"}),
+				    #"Replaced Value44" = Table.ReplaceValue(#"Replaced Value43","0","NO",Replacer.ReplaceText,{"reported_online"}),
+				    #"Replaced Value45" = Table.ReplaceValue(#"Replaced Value44","","N/A",Replacer.ReplaceValue,{"reported_online"}),
+				    #"Changed Type8" = Table.TransformColumnTypes(#"Replaced Value45",{{"longitude", type number}}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Changed Type8", "Custom", each if [suspect_age] < 0 then null else if [suspect_age] > 110 then null else [suspect_age]),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Added Conditional Column",{"incident_id", "crime_type", "district", "City-State", "address", "latitude", "longitude", "incident_datetime", "officer_id", "Ofiicer Name", "badge_number", "suspect_id", "Suspect Name", "suspect_age", "Custom", "suspect_gender", "suspect_race", "victim_id", "Victim Name", "victim_age", "victim_gender", "victim_phone", "weapon_used", "severity", "case_status", "resolution", "num_arrests", "property_loss_usd", "reported_online", "notes"}),
+				    #"Changed Type9" = Table.TransformColumnTypes(#"Reordered Columns",{{"Custom", Int64.Type}}),
+				    #"Replaced Errors1" = Table.ReplaceErrorValues(#"Changed Type9", {{"Custom", null}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Replaced Errors1",{"suspect_age"}),
+				    #"Added Conditional Column1" = Table.AddColumn(#"Removed Columns", "Custom.1", each if [victim_age] < 0 then null else if [victim_age] >= 110 then null else [victim_age]),
+				    #"Reordered Columns1" = Table.ReorderColumns(#"Added Conditional Column1",{"incident_id", "crime_type", "district", "City-State", "address", "latitude", "longitude", "incident_datetime", "officer_id", "Ofiicer Name", "badge_number", "suspect_id", "Suspect Name", "Custom", "suspect_gender", "suspect_race", "victim_id", "Victim Name", "victim_age", "Custom.1", "victim_gender", "victim_phone", "weapon_used", "severity", "case_status", "resolution", "num_arrests", "property_loss_usd", "reported_online", "notes"}),
+				    #"Changed Type10" = Table.TransformColumnTypes(#"Reordered Columns1",{{"Custom.1", Int64.Type}}),
+				    #"Replaced Errors2" = Table.ReplaceErrorValues(#"Changed Type10", {{"Custom.1", null}}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Replaced Errors2",{"victim_age"}),
+				    #"Changed Type11" = Table.TransformColumnTypes(#"Removed Columns1",{{"num_arrests", Int64.Type}}),
+				    #"Rounded Off2" = Table.TransformColumns(#"Changed Type11",{{"property_loss_usd", each Number.Round(_, 1), type number}}),
+				    #"Replaced Errors3" = Table.ReplaceErrorValues(#"Rounded Off2", {{"property_loss_usd", null}}),
+				    #"Replaced Value46" = Table.ReplaceValue(#"Replaced Errors3","N/A",null,Replacer.ReplaceValue,{"weapon_used"}),
+				    #"Replaced Value47" = Table.ReplaceValue(#"Replaced Value46","N/A",null,Replacer.ReplaceValue,{"suspect_id"}),
+				    #"Replaced Value48" = Table.ReplaceValue(#"Replaced Value47","N/A",null,Replacer.ReplaceValue,{"Suspect Name"}),
+				    #"Replaced Value49" = Table.ReplaceValue(#"Replaced Value48","N/A",null,Replacer.ReplaceValue,{"victim_phone"}),
+				    #"Replaced Value50" = Table.ReplaceValue(#"Replaced Value49","N/A",null,Replacer.ReplaceValue,{"severity"}),
+				    #"Replaced Value51" = Table.ReplaceValue(#"Replaced Value50","N/A",null,Replacer.ReplaceValue,{"case_status"}),
+				    #"Replaced Value52" = Table.ReplaceValue(#"Replaced Value51","n/a",null,Replacer.ReplaceValue,{"resolution"}),
+				    #"Replaced Value53" = Table.ReplaceValue(#"Replaced Value52","Pendng","Pending",Replacer.ReplaceValue,{"case_status"}),
+				    #"Replaced Value54" = Table.ReplaceValue(#"Replaced Value53","Sex Assault","Sexual Assault",Replacer.ReplaceText,{"crime_type"}),
+				    #"Replaced Value55" = Table.ReplaceValue(#"Replaced Value54","Sexual Assault","Sexual Assualt",Replacer.ReplaceValue,{"crime_type"})
+				in
+				    #"Replaced Value55"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

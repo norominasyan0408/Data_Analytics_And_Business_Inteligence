@@ -1,0 +1,110 @@
+table products
+	lineageTag: 77f23548-acb4-4d11-9aec-59ed63e9d591
+
+	column productCode
+		dataType: string
+		lineageTag: b4c93496-c851-4aa3-99b1-5691fcb96bc0
+		summarizeBy: none
+		sourceColumn: productCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'product name'
+		dataType: string
+		lineageTag: 2f71ed9a-1740-431b-bad1-d675c6a07870
+		summarizeBy: none
+		sourceColumn: product name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Text Before Delimiter'
+		dataType: string
+		lineageTag: 0decde6b-1f66-4ca8-bab7-4ad769203e71
+		summarizeBy: none
+		sourceColumn: Text Before Delimiter
+
+		annotation SummarizationSetBy = Automatic
+
+	column productLine
+		dataType: string
+		lineageTag: 7a7f2a97-21cd-448d-9df3-1a3569e2abcc
+		summarizeBy: none
+		sourceColumn: productLine
+
+		annotation SummarizationSetBy = Automatic
+
+	column productScale
+		dataType: string
+		lineageTag: a0fb1b3b-3198-4741-a034-056ea1d5913c
+		summarizeBy: none
+		sourceColumn: productScale
+
+		annotation SummarizationSetBy = Automatic
+
+	column productVendor
+		dataType: string
+		lineageTag: f669b779-848c-44ad-a17a-d8ae4d107d47
+		summarizeBy: none
+		sourceColumn: productVendor
+
+		annotation SummarizationSetBy = Automatic
+
+	column productDescription
+		dataType: string
+		lineageTag: 2428f5aa-bcbb-4a86-b9f9-58d6e9e0ea2f
+		summarizeBy: none
+		sourceColumn: productDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantityInStock
+		dataType: int64
+		formatString: 0
+		lineageTag: 017fbce3-da78-4863-b2ee-a77294f46fec
+		summarizeBy: none
+		sourceColumn: quantityInStock
+
+		annotation SummarizationSetBy = Automatic
+
+	column buyPrice
+		dataType: double
+		lineageTag: 341cf934-f436-47e9-a705-5291d289872e
+		summarizeBy: none
+		sourceColumn: buyPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MSRP
+		dataType: double
+		lineageTag: 6e01d5ce-b354-427b-b497-f83e90df7227
+		summarizeBy: none
+		sourceColumn: MSRP
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition products = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("3.252.97.149", "classicmodels", [ReturnSingleDatabase=true]),
+				    classicmodels_products = Source{[Schema="classicmodels",Item="products"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(classicmodels_products,{"classicmodels.orderdetails", "classicmodels.productlines"}),
+				    #"Inserted Text Before Delimiter" = Table.AddColumn(#"Removed Columns", "Text Before Delimiter", each Text.BeforeDelimiter([productName], " "), type text),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Inserted Text Before Delimiter",{"productCode", "productName", "Text Before Delimiter", "productLine", "productScale", "productVendor", "productDescription", "quantityInStock", "buyPrice", "MSRP"}),
+				    #"Inserted Text After Delimiter" = Table.AddColumn(#"Reordered Columns", "Text After Delimiter", each Text.AfterDelimiter([productName], " "), type text),
+				    #"Renamed Columns" = Table.RenameColumns(#"Inserted Text After Delimiter",{{"Text After Delimiter", "product name"}}),
+				    #"Reordered Columns1" = Table.ReorderColumns(#"Renamed Columns",{"productCode", "productName", "product name", "Text Before Delimiter", "productLine", "productScale", "productVendor", "productDescription", "quantityInStock", "buyPrice", "MSRP"}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Reordered Columns1",{"productName"})
+				in
+				    #"Removed Columns1"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

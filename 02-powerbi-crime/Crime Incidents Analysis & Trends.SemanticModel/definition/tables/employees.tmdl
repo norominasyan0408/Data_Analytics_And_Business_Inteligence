@@ -1,0 +1,85 @@
+table employees
+	lineageTag: 4f4c0e07-83bb-44f6-9d1c-c00d15262d42
+
+	column employeeNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 7130a0c8-0571-435e-a105-9225ac6a771b
+		summarizeBy: none
+		sourceColumn: employeeNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastName
+		dataType: string
+		lineageTag: 6a96e32d-ae38-4bf6-bed2-660e9280c52c
+		summarizeBy: none
+		sourceColumn: lastName
+
+		annotation SummarizationSetBy = Automatic
+
+	column firstName
+		dataType: string
+		lineageTag: 7a62a243-5f36-44b3-9eaa-758d28aa6483
+		summarizeBy: none
+		sourceColumn: firstName
+
+		annotation SummarizationSetBy = Automatic
+
+	column extension
+		dataType: string
+		lineageTag: b05770f1-a495-43ff-9855-4e50e14a8204
+		summarizeBy: none
+		sourceColumn: extension
+
+		annotation SummarizationSetBy = Automatic
+
+	column email
+		dataType: string
+		lineageTag: 86d8e384-d5f4-48cc-9d0f-d1123258c917
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = Automatic
+
+	column officeCode
+		dataType: string
+		lineageTag: 28579676-194c-415b-b49e-f7ef2058deb6
+		summarizeBy: none
+		sourceColumn: officeCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column reportsTo
+		dataType: int64
+		formatString: 0
+		lineageTag: ed9f0061-d0df-458e-a276-0026d7ce65e9
+		summarizeBy: sum
+		sourceColumn: reportsTo
+
+		annotation SummarizationSetBy = Automatic
+
+	column jobTitle
+		dataType: string
+		lineageTag: 1def1e7a-9040-4daa-80bc-c613df4a815c
+		summarizeBy: none
+		sourceColumn: jobTitle
+
+		annotation SummarizationSetBy = Automatic
+
+	partition employees = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("3.252.97.149", "classicmodels", [ReturnSingleDatabase=true]),
+				    classicmodels_employees = Source{[Schema="classicmodels",Item="employees"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(classicmodels_employees,{"classicmodels.customers", "classicmodels.employees(employeeNumber)", "classicmodels.employees(reportsTo)", "classicmodels.offices"})
+				in
+				    #"Removed Columns"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
