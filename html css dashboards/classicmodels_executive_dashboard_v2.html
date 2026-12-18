@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClassicModels Executive Revenue & Margin Intelligence</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #070B14;
+      --bg-surface: #0F172A;
+      --bg-card: rgba(15, 23, 42, 0.72);
+      --bg-card-hover: rgba(30, 41, 59, 0.85);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-accent: rgba(56, 189, 248, 0.45);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent-cyan: #38BDF8;
+      --accent-indigo: #818CF8;
+      --accent-emerald: #10B981;
+      --accent-amber: #F59E0B;
+      --accent-rose: #F43F5E;
+      --accent-violet: #A855F7;
+      --shadow-glow: 0 12px 32px -8px rgba(0, 0, 0, 0.6), 0 0 24px -10px rgba(56, 189, 248, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.12), transparent 34%),
+        radial-gradient(circle at 88% 18%, rgba(129, 140, 248, 0.12), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.08), transparent 40%);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 3rem;
+    }
+
+    .container {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem;
+    }
+
+    /* Header & Action Bar */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #070B14;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+    }
+
+    .title-group h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #F8FAFC, #CBD5E1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .title-group p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 0.15rem;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      backdrop-filter: blur(12px);
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--border-accent);
+      background: var(--bg-card-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(129, 140, 248, 0.22));
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #E0F2FE;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.34), rgba(129, 140, 248, 0.34));
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.9rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .filter-group label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .filter-group select,
+    .filter-group input {
+      background: rgba(7, 11, 20, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.5rem 0.75rem;
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .filter-group select:focus,
+    .filter-group input:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    /* Executive Insight Banner */
+    .insight-banner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .insight-pill {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(30, 41, 59, 0.55));
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--accent-cyan);
+      border-radius: 12px;
+      padding: 0.85rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .insight-pill.warn { border-left-color: var(--accent-amber); }
+    .insight-pill.good { border-left-color: var(--accent-emerald); }
+
+    .insight-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      font-weight: 700;
+      color: var(--accent-cyan);
+    }
+    .insight-pill.warn .insight-tag { color: var(--accent-amber); }
+    .insight-pill.good .insight-tag { color: var(--accent-emerald); }
+
+    .insight-text {
+      font-size: 0.83rem;
+      color: #E2E8F0;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.2rem 1.3rem;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-accent);
+    }
+
+    .kpi-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-indigo));
+      opacity: 0.7;
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 0.4rem 0 0.3rem;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .badge-up {
+      color: var(--accent-emerald);
+      background: rgba(16, 185, 129, 0.14);
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.72rem;
+    }
+
+    .badge-warn {
+      color: var(--accent-amber);
+      background: rgba(245, 158, 11, 0.14);
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.72rem;
+    }
+
+    /* Charts Layout */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .chart-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 1.35rem;
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-glow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .span-8 { grid-column: span 8; }
+    .span-6 { grid-column: span 6; }
+    .span-4 { grid-column: span 4; }
+    .span-12 { grid-column: span 12; }
+
+    @media (max-width: 1120px) {
+      .span-8, .span-6, .span-4 { grid-column: span 12; }
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+      gap: 0.75rem;
+    }
+
+    .chart-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .chart-subtitle {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: 0.15rem;
+    }
+
+    .chart-canvas-wrap {
+      position: relative;
+      height: 310px;
+      width: 100%;
+    }
+
+    .chart-canvas-wrap.tall {
+      height: 350px;
+    }
+
+    /* Simulator Panel */
+    .simulator-box {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 27, 75, 0.55));
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      border-radius: 18px;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.75rem;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 960px) {
+      .simulator-box { grid-template-columns: 1fr; }
+    }
+
+    .sim-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.1rem;
+      margin-top: 0.85rem;
+    }
+
+    .slider-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #CBD5E1;
+      margin-bottom: 0.4rem;
+      font-weight: 500;
+    }
+
+    .slider-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-cyan);
+      cursor: pointer;
+    }
+
+    .sim-results {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem;
+    }
+
+    .sim-metric {
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+    }
+
+    .sim-metric span {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .sim-metric strong {
+      display: block;
+      font-size: 1.3rem;
+      margin-top: 0.25rem;
+      color: var(--accent-emerald);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Data Table */
+    .table-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 1.35rem;
+      overflow: hidden;
+    }
+
+    .table-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .search-input {
+      background: rgba(7, 11, 20, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.55rem 0.9rem;
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      min-width: 260px;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--accent-cyan); }
+
+    .table-wrap {
+      overflow-x: auto;
+      max-height: 410px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      text-align: left;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: #0D1424;
+      color: var(--text-secondary);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      padding: 0.8rem 0.9rem;
+      border-bottom: 1px solid var(--border-subtle);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    th:hover { color: var(--accent-cyan); }
+
+    td {
+      padding: 0.72rem 0.9rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+      font-variant-numeric: tabular-nums;
+    }
+
+    tr:hover td {
+      background: rgba(56, 189, 248, 0.06);
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 600;
+    }
+
+    .st-Shipped { background: rgba(16, 185, 129, 0.16); color: #34D399; }
+    .st-Cancelled { background: rgba(244, 63, 94, 0.16); color: #FB7185; }
+    .st-OnHold { background: rgba(245, 158, 11, 0.16); color: #FBBF24; }
+    .st-InProcess { background: rgba(56, 189, 248, 0.16); color: #38BDF8; }
+    .st-Disputed { background: rgba(168, 85, 247, 0.16); color: #C084FC; }
+    .st-Resolved { background: rgba(148, 163, 184, 0.18); color: #CBD5E1; }
+
+    #csvFileInput { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="brand-block">
+        <div class="logo-badge">CM</div>
+        <div class="title-group">
+          <h1>ClassicModels Executive Decision Suite</h1>
+          <p id="datasetSubtitle">Interactive Revenue, Margin & Sales Operations Intelligence (326 Orders · 2003–2005)</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <input type="file" id="csvFileInput" accept=".csv" />
+        <button class="btn" onclick="document.getElementById('csvFileInput').click()">Upload New CSV</button>
+        <button class="btn" onclick="exportFilteredCSV()">Export Filtered CSV</button>
+        <button class="btn btn-primary" onclick="resetFilters()">Reset All Filters</button>
+      </div>
+    </header>
+
+    <!-- Interactive Slicers -->
+    <section class="filter-bar">
+      <div class="filter-group">
+        <label for="yearFilter">Order Year</label>
+        <select id="yearFilter">
+          <option value="ALL">All Years (2003–2005)</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="quarterFilter">Quarter</label>
+        <select id="quarterFilter">
+          <option value="ALL">All Quarters</option>
+          <option value="Q1">Q1 (Jan–Mar)</option>
+          <option value="Q2">Q2 (Apr–Jun)</option>
+          <option value="Q3">Q3 (Jul–Sep)</option>
+          <option value="Q4">Q4 (Oct–Dec)</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="statusFilter">Fulfillment Status</label>
+        <select id="statusFilter">
+          <option value="ALL">All Statuses</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="countryFilter">Market / Country</label>
+        <select id="countryFilter">
+          <option value="ALL">All Countries (22)</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="repFilter">Sales Representative</label>
+        <select id="repFilter">
+          <option value="ALL">All Sales Reps (15)</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Dynamic Data-Driven Decision Callouts -->
+    <section class="insight-banner" id="insightBanner"></section>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Gross Revenue</div>
+        <div class="kpi-value" id="kpiSales">$0</div>
+        <div class="kpi-sub"><span class="badge-up" id="kpiOrdersBadge">0 orders</span> active selection</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Net Gross Profit</div>
+        <div class="kpi-value" id="kpiProfit">$0</div>
+        <div class="kpi-sub"><span class="badge-up" id="kpiMarginBadge">0.0%</span> blended margin</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Average Order Value</div>
+        <div class="kpi-value" id="kpiAOV">$0</div>
+        <div class="kpi-sub">Median: <strong id="kpiMedian" style="color:#E2E8F0">$0</strong></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Fulfillment Rate</div>
+        <div class="kpi-value" id="kpiFulfillment">0%</div>
+        <div class="kpi-sub"><span class="badge-warn" id="kpiRiskRev">$0</span> non-shipped exposure</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Active Accounts</div>
+        <div class="kpi-value" id="kpiCustomers">0</div>
+        <div class="kpi-sub">Avg rev/account: <strong id="kpiRevPerCust" style="color:#E2E8F0">$0</strong></div>
+      </div>
+    </section>
+
+    <!-- Main Visualizations -->
+    <section class="charts-grid">
+      <!-- 1. Monthly Revenue, Profit & Margin Trajectory -->
+      <div class="chart-card span-8">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Monthly Revenue, Profit & Gross Margin Trajectory</div>
+            <div class="chart-subtitle">Dual-axis seasonal pulse highlighting Q4 demand surges and margin stability</div>
+          </div>
+        </div>
+        <div class="chart-canvas-wrap tall">
+          <canvas id="trendChart"></canvas>
+        </div>
+      </div>
+
+      <!-- 2. Order Status Revenue Risk Breakdown -->
+      <div class="chart-card span-4">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Revenue by Order Status</div>
+            <div class="chart-subtitle">Click any segment to filter dashboard by status</div>
+          </div>
+        </div>
+        <div class="chart-canvas-wrap tall">
+          <canvas id="statusChart"></canvas>
+        </div>
+      </div>
+
+      <!-- 3. Sales Rep Efficiency Matrix (Bubble / Scatter) -->
+      <div class="chart-card span-6">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Sales Rep Efficiency Matrix</div>
+            <div class="chart-subtitle">X: Order Volume · Y: Avg Order Value ($) · Bubble Size: Total Profit</div>
+          </div>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="repMatrixChart"></canvas>
+        </div>
+      </div>
+
+      <!-- 4. Top Markets Revenue vs Profit -->
+      <div class="chart-card span-6">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Top 10 Markets: Revenue vs. Net Profit</div>
+            <div class="chart-subtitle">Click any country bar to drill down into regional performance</div>
+          </div>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="countryChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- What-If Profit & Recovery Simulator -->
+    <section class="simulator-box">
+      <div>
+        <div class="chart-title" style="font-size:1.08rem; color:#E0F2FE;">Executive What-If Decision Simulator</div>
+        <div class="chart-subtitle">Model the financial impact of margin optimization and recovering at-risk orders (On Hold / Disputed / Cancelled) on the current filtered view.</div>
+        <div class="sim-controls">
+          <div class="slider-group">
+            <label><span>Pricing / COGS Margin Lift</span><strong id="simMarginVal" style="color:var(--accent-cyan)">+2.0%</strong></label>
+            <input type="range" id="simMarginSlider" min="-5" max="10" step="0.5" value="2" />
+          </div>
+          <div class="slider-group">
+            <label><span>At-Risk Order Recovery Rate</span><strong id="simRecoveryVal" style="color:var(--accent-cyan)">50%</strong></label>
+            <input type="range" id="simRecoverySlider" min="0" max="100" step="5" value="50" />
+          </div>
+        </div>
+      </div>
+      <div class="sim-results">
+        <div class="sim-metric">
+          <span>Projected Profit Gain</span>
+          <strong id="simProfitDelta">+$0</strong>
+        </div>
+        <div class="sim-metric">
+          <span>Simulated Total Profit</span>
+          <strong id="simNewProfit" style="color:#38BDF8">$0</strong>
+        </div>
+        <div class="sim-metric">
+          <span>Recovered Revenue</span>
+          <strong id="simRecoveredRev" style="color:#A855F7">+$0</strong>
+        </div>
+        <div class="sim-metric">
+          <span>Simulated Margin %</span>
+          <strong id="simNewMargin" style="color:#FBBF24">0.0%</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Granular Order Ledger -->
+    <section class="table-card">
+      <div class="table-controls">
+        <div>
+          <div class="chart-title">Granular Order Explorer</div>
+          <div class="chart-subtitle" id="tableCountLabel">Showing top 50 matching orders sorted by revenue</div>
+        </div>
+        <input type="text" class="search-input" id="tableSearch" placeholder="Search order #, customer #, country, or rep..." />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th onclick="sortTable('id')">Order #</th>
+              <th onclick="sortTable('d')">Date</th>
+              <th onclick="sortTable('st')">Status</th>
+              <th onclick="sortTable('c')">Customer #</th>
+              <th onclick="sortTable('co')">Country</th>
+              <th onclick="sortTable('rep')">Sales Rep</th>
+              <th onclick="sortTable('s')">Sales ($)</th>
+              <th onclick="sortTable('cost')">Cost ($)</th>
+              <th onclick="sortTable('p')">Profit ($)</th>
+              <th onclick="sortTable('m')">Margin %</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Embedded dataset from classicmodels_order_summary.csv
+    let rawData = [{"id":10123,"d":"2003-05-20","st":"Shipped","c":103,"co":"France","rep":"Gerard Hernandez","s":14571.44,"cost":7898.36,"p":6673.08},{"id":10298,"d":"2004-09-27","st":"Shipped","c":103,"co":"France","rep":"Gerard Hernandez","s":6066.78,"cost":3465.97,"p":2600.81},{"id":10345,"d":"2004-11-25","st":"Shipped","c":103,"co":"France","rep":"Gerard Hernandez","s":1676.14,"cost":886.23,"p":789.91},{"id":10124,"d":"2003-05-21","st":"Shipped","c":112,"co":"USA","rep":"Leslie Thompson","s":32641.98,"cost":20050.72,"p":12591.26},{"id":10278,"d":"2004-08-06","st":"Shipped","c":112,"co":"USA","rep":"Leslie Thompson","s":33347.88,"cost":20036.97,"p":13310.91},{"id":10346,"d":"2004-11-29","st":"Shipped","c":112,"co":"USA","rep":"Leslie Thompson","s":14191.12,"cost":8780.57,"p":5410.55},{"id":10120,"d":"2003-04-29","st":"Shipped","c":114,"co":"Australia","rep":"Andy Fixter","s":45864.03,"cost":27349.85,"p":18514.18},{"id":10125,"d":"2003-05-21","st":"Shipped","c":114,"co":"Australia","rep":"Andy Fixter","s":7565.08,"cost":4406.88,"p":3158.2},{"id":10223,"d":"2004-02-20","st":"Shipped","c":114,"co":"Australia","rep":"Andy Fixter","s":44894.74,"cost":26546.95,"p":18347.79},{"id":10342,"d":"2004-11-24","st":"Shipped","c":114,"co":"Australia","rep":"Andy Fixter","s":40265.6,"cost":26103.52,"p":14162.08},{"id":10347,"d":"2004-11-29","st":"Shipped","c":114,"co":"Australia","rep":"Andy Fixter","s":41995.62,"cost":25866.8,"p":16128.82},{"id":10275,"d":"2004-07-23","st":"Shipped","c":119,"co":"France","rep":"Gerard Hernandez","s":47924.19,"cost":29973.18,"p":17951.01},{"id":10315,"d":"2004-10-29","st":"Shipped","c":119,"co":"France","rep":"Gerard Hernandez","s":19501.82,"cost":12197.6,"p":7304.22},{"id":10375,"d":"2005-02-03","st":"Shipped","c":119,"co":"France","rep":"Gerard Hernandez","s":49523.67,"cost":29191.11,"p":20332.56},{"id":10425,"d":"2005-05-31","st":"In Process","c":119,"co":"France","rep":"Gerard Hernandez","s":41623.44,"cost":26335.93,"p":15287.51},{"id":10103,"d":"2003-01-29","st":"Shipped","c":121,"co":"Norway","rep":"Barry Jones","s":50218.95,"cost":31391.84,"p":18827.11},{"id":10158,"d":"2003-10-10","st":"Shipped","c":121,"co":"Norway","rep":"Barry Jones","s":1491.38,"cost":821.04,"p":670.34},{"id":10309,"d":"2004-10-15","st":"Shipped","c":121,"co":"Norway","rep":"Barry Jones","s":17876.32,"cost":9895.95,"p":7980.37},{"id":10325,"d":"2004-11-05","st":"Shipped","c":121,"co":"Norway","rep":"Barry Jones","s":34638.14,"cost":20724.44,"p":13913.7},{"id":10113,"d":"2003-03-26","st":"Shipped","c":124,"co":"USA","rep":"Leslie Jennings","s":11044.3,"cost":6424.1,"p":4620.2},{"id":10135,"d":"2003-07-02","st":"Shipped","c":124,"co":"USA","rep":"Leslie Jennings","s":55601.84,"cost":33692.87,"p":21908.97},{"id":10142,"d":"2003-08-08","st":"Shipped","c":124,"co":"USA","rep":"Leslie Jennings","s":56052.56,"cost":33460.79,"p":22591.77},{"id":10182,"d":"2003-11-12","st":"Shipped","c":124,"co":"USA","rep":"Leslie Jennings","s":45084.38,"cost":27228.09,"p":17856.29},{"id":10229,"d":"2004-03-11","st":"Shipped","c":124,"co":"USA","rep":"Leslie Jennings","s":43369.3,"cost":26609.18,"p":16760.12},{"id":10271,"d":"2004-07-20","st":"Shipped","c":124,"co":"USA","rep":"Leslie Jennings","s":37430.89,"cost":22191.37,"p":15239.52},{"id":10282,"d":"2004-08-20","st":"Shipped","c":124,"co":"USA","rep":"Leslie Jennings","s":47979.98,"cost":29338.6,"p":18641.38},{"id":10312,"d":"2004-10-21","st":"Shipped","c":124,"co":"USA","rep":"Leslie Jennings","s":55639.66,"cost":31716.3,"p":23923.36},{"id":10335,"d":"2004-11-19","st":"Shipped","c":124,"co":"USA","rep":"Leslie Jennings","s":6466.44,"cost":3937.15,"p":2529.29},{"id":10357,"d":"2004-12-10","st":"Shipped","c":124,"co":"USA","rep":"Leslie Jennings","s":40676.26,"cost":25374.78,"p":15301.48},{"id":10368,"d":"2005-01-19","st":"Shipped","c":124,"co":"USA","rep":"Leslie Jennings","s":13874.75,"cost":8713.58,"p":5161.17},{"id":10371,"d":"2005-01-23","st":"Shipped","c":124,"co":"USA","rep":"Leslie Jennings","s":35137.54,"cost":20615.09,"p":14522.45},{"id":10382,"d":"2005-02-17","st":"Shipped","c":124,"co":"USA","rep":"Leslie Jennings","s":47765.59,"cost":28497.65,"p":19267.94},{"id":10385,"d":"2005-02-28","st":"Shipped","c":124,"co":"USA","rep":"Leslie Jennings","s":4466.71,"cost":2649.68,"p":1817.03},{"id":10390,"d":"2005-03-04","st":"Shipped","c":124,"co":"USA","rep":"Leslie Jennings","s":55902.5,"cost":33832.12,"p":22070.38},{"id":10396,"d":"2005-03-23","st":"Shipped","c":124,"co":"USA","rep":"Leslie Jennings","s":27695.54,"cost":17412.6,"p":10282.94},{"id":10421,"d":"2005-05-29","st":"In Process","c":124,"co":"USA","rep":"Leslie Jennings","s":7639.1,"cost":3364.0,"p":4275.1},{"id":10101,"d":"2003-01-09","st":"Shipped","c":128,"co":"Germany","rep":"Barry Jones","s":10549.01,"cost":5312.27,"p":5236.74},{"id":10230,"d":"2004-03-15","st":"Shipped","c":128,"co":"Germany","rep":"Barry Jones","s":33820.62,"cost":22136.12,"p":11684.5},{"id":10300,"d":"2003-10-04","st":"Shipped","c":128,"co":"Germany","rep":"Barry Jones","s":24101.81,"cost":14878.49,"p":9223.32},{"id":10323,"d":"2004-11-05","st":"Shipped","c":128,"co":"Germany","rep":"Barry Jones","s":7466.32,"cost":5882.54,"p":1583.78},{"id":10111,"d":"2003-03-25","st":"Shipped","c":129,"co":"USA","rep":"Leslie Jennings","s":16537.85,"cost":10476.58,"p":6061.27},{"id":10201,"d":"2003-12-01","st":"Shipped","c":129,"co":"USA","rep":"Leslie Jennings","s":23923.93,"cost":12879.75,"p":11044.18},{"id":10333,"d":"2004-11-18","st":"Shipped","c":129,"co":"USA","rep":"Leslie Jennings","s":26248.78,"cost":15261.8,"p":10986.98},{"id":10107,"d":"2003-02-24","st":"Shipped","c":131,"co":"USA","rep":"George Vanauf","s":22292.62,"cost":12984.85,"p":9307.77},{"id":10248,"d":"2004-05-07","st":"Cancelled","c":131,"co":"USA","rep":"George Vanauf","s":41445.21,"cost":24729.28,"p":16715.93},{"id":10292,"d":"2004-09-08","st":"Shipped","c":131,"co":"USA","rep":"George Vanauf","s":35321.97,"cost":22597.31,"p":12724.66},{"id":10329,"d":"2004-11-15","st":"Shipped","c":131,"co":"USA","rep":"George Vanauf","s":50025.35,"cost":30104.61,"p":19920.74},{"id":10104,"d":"2003-01-31","st":"Shipped","c":141,"co":"Spain","rep":"Gerard Hernandez","s":40206.2,"cost":24525.4,"p":15680.8},{"id":10128,"d":"2003-06-06","st":"Shipped","c":141,"co":"Spain","rep":"Gerard Hernandez","s":13884.99,"cost":9220.24,"p":4664.75},{"id":10133,"d":"2003-06-27","st":"Shipped","c":141,"co":"Spain","rep":"Gerard Hernandez","s":22366.04,"cost":13521.19,"p":8844.85},{"id":10153,"d":"2003-09-28","st":"Shipped","c":141,"co":"Spain","rep":"Gerard Hernandez","s":44939.85,"cost":27512.38,"p":17427.47},{"id":10156,"d":"2003-10-08","st":"Shipped","c":141,"co":"Spain","rep":"Gerard Hernandez","s":4599.52,"cost":2996.4,"p":1603.12},{"id":10190,"d":"2003-11-19","st":"Shipped","c":141,"co":"Spain","rep":"Gerard Hernandez","s":10721.86,"cost":6812.9,"p":3908.96},{"id":10203,"d":"2003-12-02","st":"Shipped","c":141,"co":"Spain","rep":"Gerard Hernandez","s":40062.53,"cost":23982.68,"p":16079.85},{"id":10205,"d":"2003-12-03","st":"Shipped","c":141,"co":"Spain","rep":"Gerard Hernandez","s":13059.16,"cost":7466.08,"p":5593.08},{"id":10212,"d":"2004-01-16","st":"Shipped","c":141,"co":"Spain","rep":"Gerard Hernandez","s":59830.55,"cost":37956.57,"p":21873.98},{"id":10244,"d":"2004-04-29","st":"Shipped","c":141,"co":"Spain","rep":"Gerard Hernandez","s":26155.91,"cost":15612.97,"p":10542.94},{"id":10246,"d":"2004-05-05","st":"Shipped","c":141,"co":"Spain","rep":"Gerard Hernandez","s":35420.74,"cost":21425.81,"p":13994.93},{"id":10262,"d":"2004-06-24","st":"Cancelled","c":141,"co":"Spain","rep":"Gerard Hernandez","s":47065.36,"cost":27868.19,"p":19197.17},{"id":10279,"d":"2004-08-09","st":"Shipped","c":141,"co":"Spain","rep":"Gerard Hernandez","s":20009.53,"cost":12923.86,"p":7085.67},{"id":10311,"d":"2004-10-16","st":"Shipped","c":141,"co":"Spain","rep":"Gerard Hernandez","s":36140.38,"cost":20138.96,"p":16001.42},{"id":10350,"d":"2004-12-02","st":"Shipped","c":141,"co":"Spain","rep":"Gerard Hernandez","s":46493.16,"cost":29064.79,"p":17428.37},{"id":10355,"d":"2004-12-07","st":"Shipped","c":141,"co":"Spain","rep":"Gerard Hernandez","s":25529.78,"cost":15886.59,"p":9643.19},{"id":10358,"d":"2004-12-10","st":"Shipped","c":141,"co":"Spain","rep":"Gerard Hernandez","s":44185.46,"cost":27264.9,"p":16920.56},{"id":10378,"d":"2005-02-10","st":"Shipped","c":141,"co":"Spain","rep":"Gerard Hernandez","s":32289.12,"cost":18806.53,"p":13482.59},{"id":10379,"d":"2005-02-10","st":"Shipped","c":141,"co":"Spain","rep":"Gerard Hernandez","s":16621.27,"cost":8849.32,"p":7771.95},{"id":10380,"d":"2005-02-16","st":"Shipped","c":141,"co":"Spain","rep":"Gerard Hernandez","s":34404.21,"cost":20832.44,"p":13571.77},{"id":10383,"d":"2005-02-22","st":"Shipped","c":141,"co":"Spain","rep":"Gerard Hernandez","s":36851.98,"cost":22271.71,"p":14580.27},{"id":10386,"d":"2005-03-01","st":"Resolved","c":141,"co":"Spain","rep":"Gerard Hernandez","s":46968.52,"cost":29036.78,"p":17931.74},{"id":10394,"d":"2005-03-15","st":"Shipped","c":141,"co":"Spain","rep":"Gerard Hernandez","s":18102.74,"cost":11168.91,"p":6933.83},{"id":10412,"d":"2005-05-03","st":"Shipped","c":141,"co":"Spain","rep":"Gerard Hernandez","s":46895.48,"cost":27090.32,"p":19805.16},{"id":10417,"d":"2005-05-13","st":"Disputed","c":141,"co":"Spain","rep":"Gerard Hernandez","s":28574.9,"cost":15817.18,"p":12757.72},{"id":10424,"d":"2005-05-31","st":"In Process","c":141,"co":"Spain","rep":"Gerard Hernandez","s":29310.3,"cost":16116.78,"p":13193.52},{"id":10112,"d":"2003-03-24","st":"Shipped","c":144,"co":"Sweden","rep":"Barry Jones","s":7674.94,"cost":4256.76,"p":3418.18},{"id":10320,"d":"2004-11-03","st":"Shipped","c":144,"co":"Sweden","rep":"Barry Jones","s":16799.03,"cost":9639.43,"p":7159.6},{"id":10326,"d":"2004-11-09","st":"Shipped","c":144,"co":"Sweden","rep":"Barry Jones","s":19206.68,"cost":12392.97,"p":6813.71},{"id":10334,"d":"2004-11-19","st":"On Hold","c":144,"co":"Sweden","rep":"Barry Jones","s":23014.17,"cost":15267.28,"p":7746.89},{"id":10105,"d":"2003-02-11","st":"Shipped","c":145,"co":"Denmark","rep":"Pamela Castillo","s":53959.21,"cost":32584.88,"p":21374.33},{"id":10238,"d":"2004-04-09","st":"Shipped","c":145,"co":"Denmark","rep":"Pamela Castillo","s":28211.7,"cost":16701.06,"p":11510.64},{"id":10256,"d":"2004-06-08","st":"Shipped","c":145,"co":"Denmark","rep":"Pamela Castillo","s":4710.73,"cost":2764.62,"p":1946.11},{"id":10327,"d":"2004-11-10","st":"Resolved","c":145,"co":"Denmark","rep":"Pamela Castillo","s":20564.86,"cost":12419.65,"p":8145.21},{"id":10406,"d":"2005-04-15","st":"Disputed","c":145,"co":"Denmark","rep":"Pamela Castillo","s":21638.62,"cost":13641.23,"p":7997.39},{"id":10194,"d":"2003-11-25","st":"Shipped","c":146,"co":"France","rep":"Loui Bondur","s":39712.1,"cost":23318.51,"p":16393.59},{"id":10208,"d":"2004-01-02","st":"Shipped","c":146,"co":"France","rep":"Loui Bondur","s":49614.72,"cost":30217.7,"p":19397.02},{"id":10227,"d":"2004-03-02","st":"Shipped","c":146,"co":"France","rep":"Loui Bondur","s":40978.53,"cost":23557.95,"p":17420.58},{"id":10117,"d":"2003-04-16","st":"Shipped","c":148,"co":"Singapore","rep":"Mami Nishi","s":44380.15,"cost":26541.4,"p":17838.75},{"id":10150,"d":"2003-09-19","st":"Shipped","c":148,"co":"Singapore","rep":"Mami Nishi","s":38350.15,"cost":23716.05,"p":14634.1},{"id":10165,"d":"2003-10-22","st":"Shipped","c":148,"co":"Singapore","rep":"Mami Nishi","s":67392.85,"cost":40927.28,"p":26465.57},{"id":10277,"d":"2004-08-04","st":"Shipped","c":148,"co":"Singapore","rep":"Mami Nishi","s":2611.84,"cost":1644.44,"p":967.4},{"id":10387,"d":"2005-03-02","st":"Shipped","c":148,"co":"Singapore","rep":"Mami Nishi","s":3516.04,"cost":2944.48,"p":571.56},{"id":10127,"d":"2003-06-03","st":"Shipped","c":151,"co":"USA","rep":"Foon Yue Tseng","s":58841.35,"cost":34744.28,"p":24097.07},{"id":10204,"d":"2003-12-02","st":"Shipped","c":151,"co":"USA","rep":"Foon Yue Tseng","s":58793.53,"cost":34790.25,"p":24003.28},{"id":10267,"d":"2004-07-07","st":"Shipped","c":151,"co":"USA","rep":"Foon Yue Tseng","s":20314.44,"cost":13021.09,"p":7293.35},{"id":10349,"d":"2004-12-01","st":"Shipped","c":151,"co":"USA","rep":"Foon Yue Tseng","s":39964.63,"cost":22988.24,"p":16976.39},{"id":10272,"d":"2004-07-20","st":"Shipped","c":157,"co":"USA","rep":"Steve Patterson","s":23715.7,"cost":14103.85,"p":9611.85},{"id":10281,"d":"2004-08-19","st":"Shipped","c":157,"co":"USA","rep":"Steve Patterson","s":39641.43,"cost":24869.62,"p":14771.81},{"id":10318,"d":"2004-11-02","st":"Shipped","c":157,"co":"USA","rep":"Steve Patterson","s":35152.12,"cost":21257.55,"p":13894.57},{"id":10422,"d":"2005-05-30","st":"In Process","c":157,"co":"USA","rep":"Steve Patterson","s":5849.44,"cost":3698.12,"p":2151.32},{"id":10140,"d":"2003-07-24","st":"Shipped","c":161,"co":"USA","rep":"Leslie Jennings","s":38675.13,"cost":23272.24,"p":15402.89},{"id":10168,"d":"2003-10-28","st":"Shipped","c":161,"co":"USA","rep":"Leslie Jennings","s":50743.65,"cost":31433.5,"p":19310.15},{"id":10317,"d":"2004-11-02","st":"Shipped","c":161,"co":"USA","rep":"Leslie Jennings","s":2434.25,"cost":1268.05,"p":1166.2},{"id":10362,"d":"2005-01-05","st":"Shipped","c":161,"co":"USA","rep":"Leslie Jennings","s":12692.19,"cost":7060.67,"p":5631.52},{"id":10217,"d":"2004-02-04","st":"Shipped","c":166,"co":"Singapore","rep":"Peter Marsh","s":22474.17,"cost":14660.51,"p":7813.66},{"id":10259,"d":"2004-06-15","st":"Shipped","c":166,"co":"Singapore","rep":"Peter Marsh","s":44160.92,"cost":26896.73,"p":17264.19},{"id":10288,"d":"2004-09-01","st":"Shipped","c":166,"co":"Singapore","rep":"Peter Marsh","s":38785.48,"cost":23156.69,"p":15628.79},{"id":10409,"d":"2005-04-23","st":"Shipped","c":166,"co":"Singapore","rep":"Peter Marsh","s":2326.18,"cost":1727.65,"p":598.53},{"id":10181,"d":"2003-11-12","st":"Shipped","c":167,"co":"Norway","rep":"Barry Jones","s":55069.55,"cost":32521.97,"p":22547.58},{"id":10188,"d":"2003-11-18","st":"Shipped","c":167,"co":"Norway","rep":"Barry Jones","s":29954.91,"cost":17515.11,"p":12439.8},{"id":10289,"d":"2004-09-03","st":"Shipped","c":167,"co":"Norway","rep":"Barry Jones","s":12538.01,"cost":6933.33,"p":5604.68},{"id":10180,"d":"2003-11-11","st":"Shipped","c":171,"co":"France","rep":"Gerard Hernandez","s":42783.81,"cost":24363.48,"p":18420.33},{"id":10224,"d":"2004-02-21","st":"Shipped","c":171,"co":"France","rep":"Gerard Hernandez","s":18997.89,"cost":10274.83,"p":8723.06},{"id":10114,"d":"2003-04-01","st":"Shipped","c":172,"co":"France","rep":"Loui Bondur","s":33383.14,"cost":20538.76,"p":12844.38},{"id":10286,"d":"2004-08-28","st":"Shipped","c":172,"co":"France","rep":"Loui Bondur","s":1960.8,"cost":1252.1,"p":708.7},{"id":10336,"d":"2004-11-20","st":"Shipped","c":172,"co":"France","rep":"Loui Bondur","s":51209.58,"cost":30112.49,"p":21097.09},{"id":10228,"d":"2004-03-10","st":"Shipped","c":173,"co":"USA","rep":"Julie Firrelli","s":20355.24,"cost":11508.97,"p":8846.27},{"id":10249,"d":"2004-05-08","st":"Shipped","c":173,"co":"USA","rep":"Julie Firrelli","s":11843.45,"cost":6955.02,"p":4888.43},{"id":10172,"d":"2003-11-05","st":"Shipped","c":175,"co":"USA","rep":"George Vanauf","s":24879.08,"cost":14153.6,"p":10725.48},{"id":10263,"d":"2004-06-28","st":"Shipped","c":175,"co":"USA","rep":"George Vanauf","s":42044.77,"cost":23442.25,"p":18602.52},{"id":10413,"d":"2005-05-05","st":"Shipped","c":175,"co":"USA","rep":"George Vanauf","s":28500.78,"cost":16515.27,"p":11985.51},{"id":10210,"d":"2004-01-12","st":"Shipped","c":177,"co":"Japan","rep":"Mami Nishi","s":47177.59,"cost":28803.28,"p":18374.31},{"id":10240,"d":"2004-04-13","st":"Shipped","c":177,"co":"Japan","rep":"Mami Nishi","s":15183.63,"cost":9197.76,"p":5985.87},{"id":10102,"d":"2003-01-10","st":"Shipped","c":181,"co":"USA","rep":"Foon Yue Tseng","s":5494.78,"cost":3358.84,"p":2135.94},{"id":10237,"d":"2004-04-05","st":"Shipped","c":181,"co":"USA","rep":"Foon Yue Tseng","s":22602.36,"cost":12918.1,"p":9684.26},{"id":10324,"d":"2004-11-05","st":"Shipped","c":181,"co":"USA","rep":"Foon Yue Tseng","s":44400.5,"cost":27941.2,"p":16459.3},{"id":10155,"d":"2003-10-06","st":"Shipped","c":186,"co":"Finland","rep":"Larry Bott","s":37602.48,"cost":22294.09,"p":15308.39},{"id":10299,"d":"2004-09-30","st":"Shipped","c":186,"co":"Finland","rep":"Larry Bott","s":34341.08,"cost":19729.37,"p":14611.71},{"id":10377,"d":"2005-02-09","st":"Shipped","c":186,"co":"Finland","rep":"Larry Bott","s":23602.9,"cost":14714.47,"p":8888.43},{"id":10110,"d":"2003-03-18","st":"Shipped","c":187,"co":"UK","rep":"Larry Bott","s":48425.69,"cost":27936.18,"p":20489.51},{"id":10306,"d":"2004-10-14","st":"Shipped","c":187,"co":"UK","rep":"Larry Bott","s":52825.29,"cost":32272.19,"p":20553.1},{"id":10332,"d":"2004-11-17","st":"Shipped","c":187,"co":"UK","rep":"Larry Bott","s":47159.11,"cost":28105.86,"p":19053.25},{"id":10220,"d":"2004-02-12","st":"Shipped","c":189,"co":"Ireland","rep":"Barry Jones","s":32538.74,"cost":20180.74,"p":12358.0},{"id":10297,"d":"2004-09-16","st":"Shipped","c":189,"co":"Ireland","rep":"Barry Jones","s":17359.53,"cost":10129.24,"p":7230.29},{"id":10130,"d":"2003-06-16","st":"Shipped","c":198,"co":"USA","rep":"Steve Patterson","s":6036.96,"cost":4195.54,"p":1841.42},{"id":10290,"d":"2004-09-07","st":"Shipped","c":198,"co":"USA","rep":"Steve Patterson","s":5858.56,"cost":4081.74,"p":1776.82},{"id":10352,"d":"2004-12-03","st":"Shipped","c":198,"co":"USA","rep":"Steve Patterson","s":9658.74,"cost":6690.96,"p":2967.78},{"id":10253,"d":"2004-06-01","st":"Cancelled","c":201,"co":"UK","rep":"Larry Bott","s":45443.54,"cost":27792.28,"p":17651.26},{"id":10302,"d":"2003-10-06","st":"Shipped","c":201,"co":"UK","rep":"Larry Bott","s":23908.24,"cost":14175.44,"p":9732.8},{"id":10403,"d":"2005-04-08","st":"Shipped","c":201,"co":"UK","rep":"Larry Bott","s":37258.94,"cost":21119.36,"p":16139.58},{"id":10206,"d":"2003-12-05","st":"Shipped","c":202,"co":"Canada","rep":"George Vanauf","s":36527.61,"cost":20569.23,"p":15958.38},{"id":10313,"d":"2004-10-22","st":"Shipped","c":202,"co":"Canada","rep":"George Vanauf","s":33594.58,"cost":20669.97,"p":12924.61},{"id":10276,"d":"2004-08-02","st":"Shipped","c":204,"co":"USA","rep":"Julie Firrelli","s":51152.86,"cost":28867.01,"p":22285.85},{"id":10294,"d":"2004-09-10","st":"Shipped","c":204,"co":"USA","rep":"Julie Firrelli","s":4424.4,"cost":2413.35,"p":2011.05},{"id":10145,"d":"2003-08-25","st":"Shipped","c":205,"co":"USA","rep":"Leslie Thompson","s":50342.74,"cost":29662.05,"p":20680.69},{"id":10189,"d":"2003-11-18","st":"Shipped","c":205,"co":"USA","rep":"Leslie Thompson","s":3879.96,"cost":1855.56,"p":2024.4},{"id":10367,"d":"2005-01-12","st":"Shipped","c":205,"co":"USA","rep":"Leslie Thompson","s":39580.6,"cost":21887.81,"p":17692.79},{"id":10241,"d":"2004-04-13","st":"Shipped","c":209,"co":"France","rep":"Gerard Hernandez","s":36069.26,"cost":20325.42,"p":15743.84},{"id":10255,"d":"2004-06-04","st":"Shipped","c":209,"co":"France","rep":"Gerard Hernandez","s":4632.31,"cost":2504.01,"p":2128.3},{"id":10405,"d":"2005-04-14","st":"Shipped","c":209,"co":"France","rep":"Gerard Hernandez","s":35157.75,"cost":21503.29,"p":13654.46},{"id":10187,"d":"2003-11-15","st":"Shipped","c":211,"co":"Hong Kong","rep":"Mami Nishi","s":28287.73,"cost":18077.11,"p":10210.62},{"id":10200,"d":"2003-12-01","st":"Shipped","c":211,"co":"Hong Kong","rep":"Mami Nishi","s":17193.06,"cost":10535.0,"p":6658.06},{"id":10118,"d":"2003-04-21","st":"Shipped","c":216,"co":"Spain","rep":"Martin Gerard","s":3101.4,"cost":1839.24,"p":1262.16},{"id":10197,"d":"2003-11-26","st":"Shipped","c":216,"co":"Spain","rep":"Martin Gerard","s":40473.86,"cost":25976.04,"p":14497.82},{"id":10340,"d":"2004-11-24","st":"Shipped","c":216,"co":"Spain","rep":"Martin Gerard","s":24945.21,"cost":16591.65,"p":8353.56},{"id":10154,"d":"2003-10-02","st":"Shipped","c":219,"co":"USA","rep":"Leslie Thompson","s":4465.85,"cost":2677.13,"p":1788.72},{"id":10376,"d":"2005-02-08","st":"Shipped","c":219,"co":"USA","rep":"Leslie Thompson","s":3452.75,"cost":2630.6,"p":822.15},{"id":10161,"d":"2003-10-17","st":"Shipped","c":227,"co":"Denmark","rep":"Pamela Castillo","s":36164.46,"cost":22211.79,"p":13952.67},{"id":10314,"d":"2004-10-22","st":"Shipped","c":227,"co":"Denmark","rep":"Pamela Castillo","s":53745.34,"cost":33042.39,"p":20702.95},{"id":10171,"d":"2003-11-05","st":"Shipped","c":233,"co":"Canada","rep":"Foon Yue Tseng","s":16909.84,"cost":9831.74,"p":7078.1},{"id":10261,"d":"2004-06-17","st":"Shipped","c":233,"co":"Canada","rep":"Foon Yue Tseng","s":22997.45,"cost":14937.95,"p":8059.5},{"id":10411,"d":"2005-05-01","st":"Shipped","c":233,"co":"Canada","rep":"Foon Yue Tseng","s":29070.38,"cost":18351.12,"p":10719.26},{"id":10222,"d":"2004-02-19","st":"Shipped","c":239,"co":"USA","rep":"Leslie Thompson","s":56822.65,"cost":34733.3,"p":22089.35},{"id":10226,"d":"2004-02-26","st":"Shipped","c":239,"co":"USA","rep":"Leslie Thompson","s":23552.59,"cost":14047.24,"p":9505.35},{"id":10232,"d":"2004-03-20","st":"Shipped","c":240,"co":"UK","rep":"Larry Bott","s":24995.61,"cost":15998.67,"p":8996.94},{"id":10316,"d":"2004-11-01","st":"Shipped","c":240,"co":"UK","rep":"Larry Bott","s":46788.14,"cost":28976.29,"p":17811.85},{"id":10136,"d":"2003-07-04","st":"Shipped","c":242,"co":"France","rep":"Gerard Hernandez","s":14232.7,"cost":8661.69,"p":5571.01},{"id":10178,"d":"2003-11-08","st":"Shipped","c":242,"co":"France","rep":"Gerard Hernandez","s":33818.34,"cost":20268.37,"p":13549.97},{"id":10397,"d":"2005-03-28","st":"Shipped","c":242,"co":"France","rep":"Gerard Hernandez","s":12432.32,"cost":7648.14,"p":4784.18},{"id":10280,"d":"2004-08-17","st":"Shipped","c":249,"co":"Italy","rep":"Pamela Castillo","s":48298.99,"cost":28092.55,"p":20206.44},{"id":10293,"d":"2004-09-09","st":"Shipped","c":249,"co":"Italy","rep":"Pamela Castillo","s":33924.24,"cost":20030.05,"p":13894.19},{"id":10134,"d":"2003-07-01","st":"Shipped","c":250,"co":"France","rep":"Loui Bondur","s":23419.47,"cost":12472.72,"p":10946.75},{"id":10356,"d":"2004-12-09","st":"Shipped","c":250,"co":"France","rep":"Loui Bondur","s":26311.63,"cost":16071.04,"p":10240.59},{"id":10395,"d":"2005-03-17","st":"Shipped","c":250,"co":"France","rep":"Loui Bondur","s":17928.09,"cost":10724.62,"p":7203.47},{"id":10216,"d":"2004-02-02","st":"Shipped","c":256,"co":"France","rep":"Gerard Hernandez","s":5759.42,"cost":3349.7,"p":2409.72},{"id":10304,"d":"2004-10-11","st":"Shipped","c":256,"co":"France","rep":"Gerard Hernandez","s":53116.99,"cost":30915.91,"p":22201.08},{"id":10191,"d":"2003-11-20","st":"Shipped","c":259,"co":"Germany","rep":"Barry Jones","s":27988.47,"cost":16351.18,"p":11637.29},{"id":10310,"d":"2004-10-16","st":"Shipped","c":259,"co":"Germany","rep":"Barry Jones","s":61234.67,"cost":36127.95,"p":25106.72},{"id":10235,"d":"2004-04-02","st":"Shipped","c":260,"co":"Canada","rep":"George Vanauf","s":29284.42,"cost":18454.68,"p":10829.74},{"id":10283,"d":"2004-08-20","st":"Shipped","c":260,"co":"Canada","rep":"George Vanauf","s":37527.58,"cost":24238.39,"p":13289.19},{"id":10148,"d":"2003-09-11","st":"Shipped","c":276,"co":"Australia","rep":"Andy Fixter","s":41554.73,"cost":24910.2,"p":16644.53},{"id":10169,"d":"2003-11-04","st":"Shipped","c":276,"co":"Australia","rep":"Andy Fixter","s":38547.19,"cost":22157.46,"p":16389.73},{"id":10370,"d":"2005-01-20","st":"Shipped","c":276,"co":"Australia","rep":"Andy Fixter","s":27083.78,"cost":17071.26,"p":10012.52},{"id":10391,"d":"2005-03-09","st":"Shipped","c":276,"co":"Australia","rep":"Andy Fixter","s":29848.52,"cost":18343.64,"p":11504.88},{"id":10106,"d":"2003-02-17","st":"Shipped","c":278,"co":"Italy","rep":"Pamela Castillo","s":52151.81,"cost":30853.59,"p":21298.22},{"id":10173,"d":"2003-11-05","st":"Shipped","c":278,"co":"Italy","rep":"Pamela Castillo","s":37723.79,"cost":21839.36,"p":15884.43},{"id":10328,"d":"2004-11-12","st":"Shipped","c":278,"co":"Italy","rep":"Pamela Castillo","s":37654.09,"cost":22527.11,"p":15126.98},{"id":10139,"d":"2003-07-16","st":"Shipped","c":282,"co":"Australia","rep":"Andy Fixter","s":24013.52,"cost":14133.14,"p":9880.38},{"id":10270,"d":"2004-07-19","st":"Shipped","c":282,"co":"Australia","rep":"Andy Fixter","s":35806.73,"cost":23072.3,"p":12734.43},{"id":10361,"d":"2004-12-17","st":"Shipped","c":282,"co":"Australia","rep":"Andy Fixter","s":31835.36,"cost":18638.69,"p":13196.67},{"id":10420,"d":"2005-05-29","st":"In Process","c":282,"co":"Australia","rep":"Andy Fixter","s":42251.51,"cost":25731.54,"p":16519.97},{"id":10285,"d":"2004-08-27","st":"Shipped","c":286,"co":"USA","rep":"Steve Patterson","s":43134.04,"cost":25334.66,"p":17799.38},{"id":10305,"d":"2004-10-13","st":"Shipped","c":286,"co":"USA","rep":"Steve Patterson","s":47411.33,"cost":28873.02,"p":18538.31},{"id":10225,"d":"2004-02-22","st":"Shipped","c":298,"co":"Switzerland","rep":"Martin Gerard","s":47375.92,"cost":28696.68,"p":18679.24},{"id":10287,"d":"2004-08-30","st":"Shipped","c":298,"co":"Switzerland","rep":"Martin Gerard","s":61402.0,"cost":36687.49,"p":24714.51},{"id":10284,"d":"2004-08-21","st":"Shipped","c":299,"co":"Norway","rep":"Barry Jones","s":32260.16,"cost":19282.82,"p":12977.34},{"id":10301,"d":"2003-10-05","st":"Shipped","c":299,"co":"Norway","rep":"Barry Jones","s":36798.88,"cost":24110.46,"p":12688.42},{"id":10151,"d":"2003-09-21","st":"Shipped","c":311,"co":"Finland","rep":"Larry Bott","s":32723.04,"cost":19328.06,"p":13394.98},{"id":10239,"d":"2004-04-12","st":"Shipped","c":311,"co":"Finland","rep":"Larry Bott","s":16212.59,"cost":10549.53,"p":5663.06},{"id":10373,"d":"2005-01-31","st":"Shipped","c":311,"co":"Finland","rep":"Larry Bott","s":46770.52,"cost":27493.61,"p":19276.91},{"id":10221,"d":"2004-02-18","st":"Shipped","c":314,"co":"Belgium","rep":"Pamela Castillo","s":16901.38,"cost":10892.08,"p":6009.3},{"id":10273,"d":"2004-07-21","st":"Shipped","c":314,"co":"Belgium","rep":"Pamela Castillo","s":45352.47,"cost":28332.13,"p":17020.34},{"id":10423,"d":"2005-05-30","st":"In Process","c":314,"co":"Belgium","rep":"Pamela Castillo","s":8597.73,"cost":5765.41,"p":2832.32},{"id":10195,"d":"2003-11-25","st":"Shipped","c":319,"co":"USA","rep":"George Vanauf","s":36092.4,"cost":21350.42,"p":14741.98},{"id":10308,"d":"2004-10-15","st":"Shipped","c":319,"co":"USA","rep":"George Vanauf","s":42339.76,"cost":25266.73,"p":17073.03},{"id":10143,"d":"2003-08-10","st":"Shipped","c":320,"co":"USA","rep":"Julie Firrelli","s":41016.75,"cost":25581.39,"p":15435.36},{"id":10185,"d":"2003-11-14","st":"Shipped","c":320,"co":"USA","rep":"Julie Firrelli","s":52548.49,"cost":31911.35,"p":20637.14},{"id":10365,"d":"2005-01-07","st":"Shipped","c":320,"co":"USA","rep":"Julie Firrelli","s":8307.28,"cost":5243.64,"p":3063.64},{"id":10159,"d":"2003-10-10","st":"Shipped","c":321,"co":"USA","rep":"Leslie Jennings","s":54682.68,"cost":30772.0,"p":23910.68},{"id":10162,"d":"2003-10-18","st":"Shipped","c":321,"co":"USA","rep":"Leslie Jennings","s":30876.44,"cost":17333.19,"p":13543.25},{"id":10381,"d":"2005-02-17","st":"Shipped","c":321,"co":"USA","rep":"Leslie Jennings","s":32626.09,"cost":19203.84,"p":13422.25},{"id":10384,"d":"2005-02-23","st":"Shipped","c":321,"co":"USA","rep":"Leslie Jennings","s":14155.57,"cost":9357.47,"p":4798.1},{"id":10132,"d":"2003-06-25","st":"Shipped","c":323,"co":"New Zealand","rep":"Peter Marsh","s":2880.0,"cost":1958.4,"p":921.6},{"id":10254,"d":"2004-06-03","st":"Shipped","c":323,"co":"New Zealand","rep":"Peter Marsh","s":37281.36,"cost":23275.12,"p":14006.24},{"id":10354,"d":"2004-12-04","st":"Shipped","c":323,"co":"New Zealand","rep":"Peter Marsh","s":39440.59,"cost":22985.05,"p":16455.54},{"id":10393,"d":"2005-03-11","st":"Shipped","c":323,"co":"New Zealand","rep":"Peter Marsh","s":33593.32,"cost":21326.92,"p":12266.4},{"id":10404,"d":"2005-04-08","st":"Shipped","c":323,"co":"New Zealand","rep":"Peter Marsh","s":41426.81,"cost":25062.6,"p":16364.21},{"id":10129,"d":"2003-06-12","st":"Shipped","c":324,"co":"UK","rep":"Larry Bott","s":29429.14,"cost":18290.98,"p":11138.16},{"id":10175,"d":"2003-11-06","st":"Shipped","c":324,"co":"UK","rep":"Larry Bott","s":37455.77,"cost":23439.48,"p":14016.29},{"id":10351,"d":"2004-12-03","st":"Shipped","c":324,"co":"UK","rep":"Larry Bott","s":13671.82,"cost":7158.34,"p":6513.48},{"id":10233,"d":"2004-03-29","st":"Shipped","c":328,"co":"USA","rep":"George Vanauf","s":7178.66,"cost":4085.53,"p":3093.13},{"id":10251,"d":"2004-05-18","st":"Shipped","c":328,"co":"USA","rep":"George Vanauf","s":31102.85,"cost":16986.75,"p":14116.1},{"id":10401,"d":"2005-04-03","st":"On Hold","c":328,"co":"USA","rep":"George Vanauf","s":43525.04,"cost":28493.7,"p":15031.34},{"id":10152,"d":"2003-09-25","st":"Shipped","c":333,"co":"Australia","rep":"Andy Fixter","s":9821.32,"cost":6513.15,"p":3308.17},{"id":10174,"d":"2003-11-06","st":"Shipped","c":333,"co":"Australia","rep":"Andy Fixter","s":23936.53,"cost":13431.0,"p":10505.53},{"id":10374,"d":"2005-02-02","st":"Shipped","c":333,"co":"Australia","rep":"Andy Fixter","s":21432.31,"cost":12666.83,"p":8765.48},{"id":10141,"d":"2003-08-01","st":"Shipped","c":334,"co":"Finland","rep":"Larry Bott","s":29716.86,"cost":18696.6,"p":11020.26},{"id":10247,"d":"2004-05-05","st":"Shipped","c":334,"co":"Finland","rep":"Larry Bott","s":28394.54,"cost":15994.78,"p":12399.76},{"id":10363,"d":"2005-01-06","st":"Shipped","c":334,"co":"Finland","rep":"Larry Bott","s":45785.34,"cost":29109.51,"p":16675.83},{"id":10183,"d":"2003-11-13","st":"Shipped","c":339,"co":"USA","rep":"Julie Firrelli","s":34606.28,"cost":22629.98,"p":11976.3},{"id":10307,"d":"2004-10-14","st":"Shipped","c":339,"co":"USA","rep":"Julie Firrelli","s":23333.06,"cost":14571.57,"p":8761.49},{"id":10177,"d":"2003-11-07","st":"Shipped","c":344,"co":"Spain","rep":"Martin Gerard","s":31428.21,"cost":19713.61,"p":11714.6},{"id":10231,"d":"2004-03-19","st":"Shipped","c":344,"co":"Spain","rep":"Martin Gerard","s":15322.93,"cost":8084.23,"p":7238.7},{"id":10160,"d":"2003-10-11","st":"Shipped","c":347,"co":"USA","rep":"Leslie Thompson","s":20452.5,"cost":14122.64,"p":6329.86},{"id":10209,"d":"2004-01-09","st":"Shipped","c":347,"co":"USA","rep":"Leslie Thompson","s":21053.69,"cost":12455.18,"p":8598.51},{"id":10122,"d":"2003-05-08","st":"Shipped","c":350,"co":"France","rep":"Loui Bondur","s":50824.66,"cost":32538.89,"p":18285.77},{"id":10344,"d":"2004-11-25","st":"Shipped","c":350,"co":"France","rep":"Loui Bondur","s":18888.31,"cost":10665.18,"p":8223.13},{"id":10364,"d":"2005-01-06","st":"Shipped","c":350,"co":"France","rep":"Loui Bondur","s":1834.56,"cost":1158.72,"p":675.84},{"id":10121,"d":"2003-05-07","st":"Shipped","c":353,"co":"France","rep":"Loui Bondur","s":16700.47,"cost":9386.97,"p":7313.5},{"id":10137,"d":"2003-07-10","st":"Shipped","c":353,"co":"France","rep":"Loui Bondur","s":13920.26,"cost":7688.0,"p":6232.26},{"id":10343,"d":"2004-11-24","st":"Shipped","c":353,"co":"France","rep":"Loui Bondur","s":17104.91,"cost":8986.42,"p":8118.49},{"id":10359,"d":"2004-12-15","st":"Shipped","c":353,"co":"France","rep":"Loui Bondur","s":32600.61,"cost":19333.74,"p":13266.87},{"id":10398,"d":"2005-03-30","st":"Shipped","c":353,"co":"France","rep":"Loui Bondur","s":46656.94,"cost":28889.4,"p":17767.54},{"id":10202,"d":"2003-12-02","st":"Shipped","c":357,"co":"New Zealand","rep":"Peter Marsh","s":20220.04,"cost":11725.6,"p":8494.44},{"id":10260,"d":"2004-06-16","st":"Cancelled","c":357,"co":"New Zealand","rep":"Peter Marsh","s":37769.38,"cost":21527.11,"p":16242.27},{"id":10410,"d":"2005-04-29","st":"Shipped","c":357,"co":"New Zealand","rep":"Peter Marsh","s":36442.34,"cost":21857.14,"p":14585.2},{"id":10264,"d":"2004-06-30","st":"Shipped","c":362,"co":"USA","rep":"Steve Patterson","s":18473.71,"cost":10239.62,"p":8234.09},{"id":10295,"d":"2004-09-10","st":"Shipped","c":362,"co":"USA","rep":"Steve Patterson","s":15059.76,"cost":8329.92,"p":6729.84},{"id":10414,"d":"2005-05-06","st":"On Hold","c":362,"co":"USA","rep":"Steve Patterson","s":50806.85,"cost":33221.25,"p":17585.6},{"id":10100,"d":"2003-01-06","st":"Shipped","c":363,"co":"USA","rep":"Steve Patterson","s":10223.83,"cost":6283.47,"p":3940.36},{"id":10192,"d":"2003-11-20","st":"Shipped","c":363,"co":"USA","rep":"Steve Patterson","s":55425.77,"cost":35579.36,"p":19846.41},{"id":10322,"d":"2004-11-04","st":"Shipped","c":363,"co":"USA","rep":"Steve Patterson","s":50799.69,"cost":29496.07,"p":21303.62},{"id":10147,"d":"2003-09-05","st":"Shipped","c":379,"co":"USA","rep":"Julie Firrelli","s":32680.31,"cost":20227.55,"p":12452.76},{"id":10274,"d":"2004-07-21","st":"Shipped","c":379,"co":"USA","rep":"Julie Firrelli","s":12530.51,"cost":7173.83,"p":5356.68},{"id":10369,"d":"2005-01-20","st":"Shipped","c":379,"co":"USA","rep":"Julie Firrelli","s":28322.83,"cost":17163.18,"p":11159.65},{"id":10116,"d":"2003-04-11","st":"Shipped","c":381,"co":"Belgium","rep":"Pamela Castillo","s":1627.56,"cost":721.44,"p":906.12},{"id":10144,"d":"2003-08-13","st":"Shipped","c":381,"co":"Belgium","rep":"Pamela Castillo","s":1128.2,"cost":660.4,"p":467.8},{"id":10338,"d":"2004-11-22","st":"Shipped","c":381,"co":"Belgium","rep":"Pamela Castillo","s":12081.52,"cost":7519.25,"p":4562.27},{"id":10366,"d":"2005-01-10","st":"Shipped","c":381,"co":"Belgium","rep":"Pamela Castillo","s":14379.9,"cost":8622.1,"p":5757.8},{"id":10119,"d":"2003-04-28","st":"Shipped","c":382,"co":"Austria","rep":"Pamela Castillo","s":35826.33,"cost":21343.89,"p":14482.44},{"id":10269,"d":"2004-07-16","st":"Shipped","c":382,"co":"Austria","rep":"Pamela Castillo","s":6419.84,"cost":3857.28,"p":2562.56},{"id":10341,"d":"2004-11-24","st":"Shipped","c":382,"co":"Austria","rep":"Pamela Castillo","s":42813.83,"cost":24017.96,"p":18795.87},{"id":10419,"d":"2005-05-17","st":"Shipped","c":382,"co":"Austria","rep":"Pamela Castillo","s":52420.07,"cost":33536.26,"p":18883.81},{"id":10108,"d":"2003-03-03","st":"Shipped","c":385,"co":"Philippines","rep":"Mami Nishi","s":51001.22,"cost":31129.78,"p":19871.44},{"id":10198,"d":"2003-11-27","st":"Shipped","c":385,"co":"Philippines","rep":"Mami Nishi","s":20644.24,"cost":11201.46,"p":9442.78},{"id":10330,"d":"2004-11-16","st":"Shipped","c":385,"co":"Philippines","rep":"Mami Nishi","s":15822.84,"cost":9149.38,"p":6673.46},{"id":10176,"d":"2003-11-06","st":"Shipped","c":386,"co":"Italy","rep":"Pamela Castillo","s":38524.29,"cost":23316.61,"p":15207.68},{"id":10266,"d":"2004-07-06","st":"Shipped","c":386,"co":"Italy","rep":"Pamela Castillo","s":51619.02,"cost":30809.7,"p":20809.32},{"id":10416,"d":"2005-05-10","st":"Shipped","c":386,"co":"Italy","rep":"Pamela Castillo","s":35362.26,"cost":22862.59,"p":12499.67},{"id":10258,"d":"2004-06-15","st":"Shipped","c":398,"co":"Japan","rep":"Mami Nishi","s":22037.91,"cost":11991.98,"p":10045.93},{"id":10339,"d":"2004-11-23","st":"Shipped","c":398,"co":"Japan","rep":"Mami Nishi","s":48927.64,"cost":27329.16,"p":21598.48},{"id":10372,"d":"2005-01-26","st":"Shipped","c":398,"co":"Japan","rep":"Mami Nishi","s":33967.73,"cost":22413.46,"p":11554.27},{"id":10408,"d":"2005-04-22","st":"Shipped","c":398,"co":"Japan","rep":"Mami Nishi","s":615.45,"cost":326.25,"p":289.2},{"id":10211,"d":"2004-01-15","st":"Shipped","c":406,"co":"France","rep":"Loui Bondur","s":49165.16,"cost":26853.98,"p":22311.18},{"id":10252,"d":"2004-05-26","st":"Shipped","c":406,"co":"France","rep":"Loui Bondur","s":25080.96,"cost":14188.41,"p":10892.55},{"id":10402,"d":"2005-04-07","st":"Shipped","c":406,"co":"France","rep":"Loui Bondur","s":12190.85,"cost":6639.08,"p":5551.77},{"id":10234,"d":"2004-03-30","st":"Shipped","c":412,"co":"New Zealand","rep":"Peter Marsh","s":31670.37,"cost":19110.25,"p":12560.12},{"id":10268,"d":"2004-07-12","st":"Shipped","c":412,"co":"New Zealand","rep":"Peter Marsh","s":35034.57,"cost":19024.71,"p":16009.86},{"id":10418,"d":"2005-05-16","st":"Shipped","c":412,"co":"New Zealand","rep":"Peter Marsh","s":23627.44,"cost":13798.24,"p":9829.2},{"id":10296,"d":"2004-09-15","st":"Shipped","c":415,"co":"Germany","rep":"Barry Jones","s":31310.09,"cost":18276.74,"p":13033.35},{"id":10115,"d":"2003-04-04","st":"Shipped","c":424,"co":"USA","rep":"Foon Yue Tseng","s":21665.98,"cost":13667.2,"p":7998.78},{"id":10163,"d":"2003-10-20","st":"Shipped","c":424,"co":"USA","rep":"Foon Yue Tseng","s":22042.37,"cost":12920.3,"p":9122.07},{"id":10337,"d":"2004-11-21","st":"Shipped","c":424,"co":"USA","rep":"Foon Yue Tseng","s":25505.98,"cost":16625.28,"p":8880.7},{"id":10131,"d":"2003-06-16","st":"Shipped","c":447,"co":"USA","rep":"George Vanauf","s":17032.29,"cost":10310.57,"p":6721.72},{"id":10146,"d":"2003-09-03","st":"Shipped","c":447,"co":"USA","rep":"George Vanauf","s":6631.36,"cost":3576.62,"p":3054.74},{"id":10353,"d":"2004-12-04","st":"Shipped","c":447,"co":"USA","rep":"George Vanauf","s":26304.13,"cost":17123.18,"p":9180.95},{"id":10167,"d":"2003-10-23","st":"Cancelled","c":448,"co":"Sweden","rep":"Barry Jones","s":44167.09,"cost":27772.83,"p":16394.26},{"id":10291,"d":"2004-09-08","st":"Shipped","c":448,"co":"Sweden","rep":"Barry Jones","s":48809.9,"cost":29972.44,"p":18837.46},{"id":10389,"d":"2005-03-03","st":"Shipped","c":448,"co":"Sweden","rep":"Barry Jones","s":27966.54,"cost":16420.72,"p":11545.82},{"id":10250,"d":"2004-05-11","st":"Shipped","c":450,"co":"USA","rep":"Leslie Jennings","s":42798.08,"cost":25653.15,"p":17144.93},{"id":10257,"d":"2004-06-14","st":"Shipped","c":450,"co":"USA","rep":"Leslie Jennings","s":16753.3,"cost":11108.73,"p":5644.57},{"id":10400,"d":"2005-04-01","st":"Shipped","c":450,"co":"USA","rep":"Leslie Jennings","s":31755.34,"cost":19756.5,"p":11998.84},{"id":10407,"d":"2005-04-22","st":"On Hold","c":450,"co":"USA","rep":"Leslie Jennings","s":52229.55,"cost":31086.52,"p":21143.03},{"id":10164,"d":"2003-10-21","st":"Resolved","c":452,"co":"Austria","rep":"Pamela Castillo","s":27121.9,"cost":17237.38,"p":9884.52},{"id":10170,"d":"2003-11-04","st":"Shipped","c":452,"co":"Austria","rep":"Pamela Castillo","s":15130.97,"cost":10360.65,"p":4770.32},{"id":10392,"d":"2005-03-10","st":"Shipped","c":452,"co":"Austria","rep":"Pamela Castillo","s":8807.12,"cost":5103.85,"p":3703.27},{"id":10196,"d":"2003-11-26","st":"Shipped","c":455,"co":"USA","rep":"Foon Yue Tseng","s":38139.18,"cost":21870.67,"p":16268.51},{"id":10245,"d":"2004-05-04","st":"Shipped","c":455,"co":"USA","rep":"Foon Yue Tseng","s":32239.47,"cost":19242.08,"p":12997.39},{"id":10242,"d":"2004-04-20","st":"Shipped","c":456,"co":"USA","rep":"Foon Yue Tseng","s":1679.92,"cost":1000.5,"p":679.42},{"id":10319,"d":"2004-11-03","st":"Shipped","c":456,"co":"USA","rep":"Foon Yue Tseng","s":27550.51,"cost":15163.91,"p":12386.6},{"id":10126,"d":"2003-05-28","st":"Shipped","c":458,"co":"Spain","rep":"Martin Gerard","s":57131.92,"cost":33566.74,"p":23565.18},{"id":10214,"d":"2004-01-26","st":"Shipped","c":458,"co":"Spain","rep":"Martin Gerard","s":22162.61,"cost":10925.55,"p":11237.06},{"id":10348,"d":"2004-11-01","st":"Shipped","c":458,"co":"Spain","rep":"Martin Gerard","s":33145.56,"cost":18755.41,"p":14390.15},{"id":10166,"d":"2003-10-21","st":"Shipped","c":462,"co":"USA","rep":"Steve Patterson","s":9977.85,"cost":5561.76,"p":4416.09},{"id":10321,"d":"2004-11-04","st":"Shipped","c":462,"co":"USA","rep":"Steve Patterson","s":48355.87,"cost":28647.14,"p":19708.73},{"id":10388,"d":"2005-03-03","st":"Shipped","c":462,"co":"USA","rep":"Steve Patterson","s":30293.77,"cost":17532.54,"p":12761.23},{"id":10193,"d":"2003-11-21","st":"Shipped","c":471,"co":"Australia","rep":"Andy Fixter","s":35505.63,"cost":20486.81,"p":15018.82},{"id":10265,"d":"2004-07-02","st":"Shipped","c":471,"co":"Australia","rep":"Andy Fixter","s":9415.13,"cost":5808.26,"p":3606.87},{"id":10415,"d":"2005-05-09","st":"Disputed","c":471,"co":"Australia","rep":"Andy Fixter","s":10945.26,"cost":7137.13,"p":3808.13},{"id":10157,"d":"2003-10-09","st":"Shipped","c":473,"co":"Italy","rep":"Pamela Castillo","s":17746.26,"cost":11529.87,"p":6216.39},{"id":10218,"d":"2004-02-09","st":"Shipped","c":473,"co":"Italy","rep":"Pamela Castillo","s":7612.06,"cost":4295.52,"p":3316.54},{"id":10199,"d":"2003-12-01","st":"Shipped","c":475,"co":"USA","rep":"Leslie Thompson","s":7678.25,"cost":5307.14,"p":2371.11},{"id":10215,"d":"2004-01-29","st":"Shipped","c":475,"co":"USA","rep":"Leslie Thompson","s":36070.47,"cost":21254.65,"p":14815.82},{"id":10184,"d":"2003-11-14","st":"Shipped","c":484,"co":"Spain","rep":"Martin Gerard","s":47513.19,"cost":27708.4,"p":19804.79},{"id":10303,"d":"2004-10-06","st":"Shipped","c":484,"co":"Spain","rep":"Martin Gerard","s":3474.66,"cost":2053.8,"p":1420.86},{"id":10109,"d":"2003-03-10","st":"Shipped","c":486,"co":"USA","rep":"George Vanauf","s":25833.14,"cost":14190.72,"p":11642.42},{"id":10236,"d":"2004-04-03","st":"Shipped","c":486,"co":"USA","rep":"George Vanauf","s":5899.38,"cost":3418.59,"p":2480.79},{"id":10331,"d":"2004-11-17","st":"Shipped","c":486,"co":"USA","rep":"George Vanauf","s":45994.07,"cost":26518.71,"p":19475.36},{"id":10149,"d":"2003-09-12","st":"Shipped","c":487,"co":"USA","rep":"Leslie Jennings","s":29997.09,"cost":17058.31,"p":12938.78},{"id":10219,"d":"2004-02-10","st":"Shipped","c":487,"co":"USA","rep":"Leslie Jennings","s":12573.28,"cost":8281.94,"p":4291.34},{"id":10186,"d":"2003-11-14","st":"Shipped","c":489,"co":"UK","rep":"Larry Bott","s":22275.73,"cost":14252.84,"p":8022.89},{"id":10213,"d":"2004-01-22","st":"Shipped","c":489,"co":"UK","rep":"Larry Bott","s":7310.42,"cost":4465.27,"p":2845.15},{"id":10207,"d":"2003-12-09","st":"Shipped","c":495,"co":"USA","rep":"Julie Firrelli","s":59265.14,"cost":36803.68,"p":22461.46},{"id":10243,"d":"2004-04-26","st":"Shipped","c":495,"co":"USA","rep":"Julie Firrelli","s":6276.6,"cost":3493.37,"p":2783.23},{"id":10138,"d":"2003-07-07","st":"Shipped","c":496,"co":"New Zealand","rep":"Peter Marsh","s":32077.44,"cost":19946.11,"p":12131.33},{"id":10179,"d":"2003-11-11","st":"Shipped","c":496,"co":"New Zealand","rep":"Peter Marsh","s":22963.6,"cost":14796.21,"p":8167.39},{"id":10360,"d":"2004-12-16","st":"Shipped","c":496,"co":"New Zealand","rep":"Peter Marsh","s":52166.0,"cost":33049.89,"p":19116.11},{"id":10399,"d":"2005-04-01","st":"Shipped","c":496,"co":"New Zealand","rep":"Peter Marsh","s":30253.75,"cost":17897.08,"p":12356.67}];
+
+    let filteredData = [...rawData];
+    let sortCol = 's';
+    let sortAsc = false;
+
+    const charts = {};
+
+    const fmtCurrency = (val) => new Intl.NumberFormat('en-US', {
+      style: 'currency', currency: 'USD', maximumFractionDigits: 0
+    }).format(val);
+
+    const fmtCurrencyExact = (val) => new Intl.NumberFormat('en-US', {
+      style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2
+    }).format(val);
+
+    function getQuarter(dateStr) {
+      const m = parseInt(dateStr.split('-')[1], 10);
+      if (m <= 3) return 'Q1';
+      if (m <= 6) return 'Q2';
+      if (m <= 9) return 'Q3';
+      return 'Q4';
+    }
+
+    function populateFilters() {
+      const years = [...new Set(rawData.map(r => r.d.slice(0, 4)))].sort();
+      const statuses = [...new Set(rawData.map(r => r.st))].sort();
+      const countries = [...new Set(rawData.map(r => r.co))].sort();
+      const reps = [...new Set(rawData.map(r => r.rep))].sort();
+
+      const fillSelect = (id, items, defaultLabel) => {
+        const sel = document.getElementById(id);
+        sel.innerHTML = `<option value="ALL">${defaultLabel}</option>` +
+          items.map(v => `<option value="${v}">${v}</option>`).join('');
+      };
+
+      fillSelect('yearFilter', years, `All Years (${years[0]}–${years[years.length - 1]})`);
+      fillSelect('statusFilter', statuses, `All Statuses (${statuses.length})`);
+      fillSelect('countryFilter', countries, `All Countries (${countries.length})`);
+      fillSelect('repFilter', reps, `All Sales Reps (${reps.length})`);
+    }
+
+    function applyFilters() {
+      const yr = document.getElementById('yearFilter').value;
+      const qtr = document.getElementById('quarterFilter').value;
+      const st = document.getElementById('statusFilter').value;
+      const co = document.getElementById('countryFilter').value;
+      const rep = document.getElementById('repFilter').value;
+
+      filteredData = rawData.filter(r => {
+        if (yr !== 'ALL' && !r.d.startsWith(yr)) return false;
+        if (qtr !== 'ALL' && getQuarter(r.d) !== qtr) return false;
+        if (st !== 'ALL' && r.st !== st) return false;
+        if (co !== 'ALL' && r.co !== co) return false;
+        if (rep !== 'ALL' && r.rep !== rep) return false;
+        return true;
+      });
+
+      updateKPIsAndInsights();
+      updateCharts();
+      updateSimulator();
+      renderTable();
+    }
+
+    function resetFilters() {
+      document.getElementById('yearFilter').value = 'ALL';
+      document.getElementById('quarterFilter').value = 'ALL';
+      document.getElementById('statusFilter').value = 'ALL';
+      document.getElementById('countryFilter').value = 'ALL';
+      document.getElementById('repFilter').value = 'ALL';
+      document.getElementById('tableSearch').value = '';
+      applyFilters();
+    }
+
+    function updateKPIsAndInsights() {
+      const count = filteredData.length;
+      const totalSales = filteredData.reduce((acc, r) => acc + r.s, 0);
+      const totalProfit = filteredData.reduce((acc, r) => acc + r.p, 0);
+      const margin = totalSales > 0 ? (totalProfit / totalSales) * 100 : 0;
+      const aov = count > 0 ? totalSales / count : 0;
+
+      const sortedSales = [...filteredData].map(r => r.s).sort((a, b) => a - b);
+      const median = count === 0 ? 0 : (count % 2 === 1
+        ? sortedSales[Math.floor(count / 2)]
+        : (sortedSales[count / 2 - 1] + sortedSales[count / 2]) / 2);
+
+      const shippedOrders = filteredData.filter(r => r.st === 'Shipped');
+      const fulfillmentRate = count > 0 ? (shippedOrders.length / count) * 100 : 0;
+      const nonShippedRev = filteredData.filter(r => r.st !== 'Shipped').reduce((acc, r) => acc + r.s, 0);
+
+      const uniqueCustomers = new Set(filteredData.map(r => r.c)).size;
+      const revPerCust = uniqueCustomers > 0 ? totalSales / uniqueCustomers : 0;
+
+      document.getElementById('kpiSales').textContent = fmtCurrency(totalSales);
+      document.getElementById('kpiOrdersBadge').textContent = `${count} orders`;
+      document.getElementById('kpiProfit').textContent = fmtCurrency(totalProfit);
+      document.getElementById('kpiMarginBadge').textContent = `${margin.toFixed(1)}%`;
+      document.getElementById('kpiAOV').textContent = fmtCurrency(aov);
+      document.getElementById('kpiMedian').textContent = fmtCurrency(median);
+      document.getElementById('kpiFulfillment').textContent = `${fulfillmentRate.toFixed(1)}%`;
+      document.getElementById('kpiRiskRev').textContent = fmtCurrency(nonShippedRev);
+      document.getElementById('kpiCustomers').textContent = uniqueCustomers;
+      document.getElementById('kpiRevPerCust').textContent = fmtCurrency(revPerCust);
+
+      // Generate dynamic executive insights
+      const byCountry = {};
+      const byRep = {};
+      let atRiskSum = 0;
+      filteredData.forEach(r => {
+        byCountry[r.co] = (byCountry[r.co] || 0) + r.s;
+        byRep[r.rep] = (byRep[r.rep] || 0) + r.p;
+        if (['Cancelled', 'On Hold', 'Disputed'].includes(r.st)) atRiskSum += r.s;
+      });
+
+      const topCountry = Object.entries(byCountry).sort((a, b) => b[1] - a[1])[0];
+      const topRep = Object.entries(byRep).sort((a, b) => b[1] - a[1])[0];
+
+      const banner = document.getElementById('insightBanner');
+      if (count === 0) {
+        banner.innerHTML = `<div class="insight-pill warn"><span class="insight-tag">No Records</span><span class="insight-text">No orders match the current filter combination. Click "Reset All Filters" to restore full view.</span></div>`;
+        return;
+      }
+
+      const sharePct = totalSales > 0 && topCountry ? ((topCountry[1] / totalSales) * 100).toFixed(1) : 0;
+      banner.innerHTML = `
+        <div class="insight-pill good">
+          <span class="insight-tag">Market Concentration</span>
+          <span class="insight-text"><strong>${topCountry[0]}</strong> leads revenue at <strong>${fmtCurrency(topCountry[1])}</strong> (${sharePct}% of selected volume).</span>
+        </div>
+        <div class="insight-pill">
+          <span class="insight-tag">Top Profit Contributor</span>
+          <span class="insight-text"><strong>${topRep[0]}</strong> generated <strong>${fmtCurrency(topRep[1])}</strong> in net profit across the filtered period.</span>
+        </div>
+        <div class="insight-pill warn">
+          <span class="insight-tag">Pipeline Leakage Alert</span>
+          <span class="insight-text"><strong>${fmtCurrency(atRiskSum)}</strong> is tied up in Cancelled, On Hold, or Disputed orders—prime target for account recovery.</span>
+        </div>
+      `;
+    }
+
+    function updateCharts() {
+      if (typeof Chart === 'undefined') { console.warn('Chart.js CDN unavailable'); return; }
+      Chart.defaults.color = '#94A3B8';
+      Chart.defaults.font.family = "'Inter', sans-serif";
+
+      // 1. Monthly Trend Chart
+      const monthly = {};
+      filteredData.forEach(r => {
+        const ym = r.d.slice(0, 7);
+        if (!monthly[ym]) monthly[ym] = { s: 0, p: 0 };
+        monthly[ym].s += r.s;
+        monthly[ym].p += r.p;
+      });
+      const months = Object.keys(monthly).sort();
+      const mSales = months.map(m => monthly[m].s);
+      const mProfit = months.map(m => monthly[m].p);
+      const mMargin = months.map(m => monthly[m].s > 0 ? +(monthly[m].p / monthly[m].s * 100).toFixed(2) : 0);
+
+      if (charts.trend) charts.trend.destroy();
+      charts.trend = new Chart(document.getElementById('trendChart'), {
+        type: 'bar',
+        data: {
+          labels: months,
+          datasets: [
+            {
+              label: 'Gross Revenue ($)',
+              data: mSales,
+              backgroundColor: 'rgba(56, 189, 248, 0.65)',
+              borderColor: '#38BDF8',
+              borderWidth: 1,
+              borderRadius: 6,
+              yAxisID: 'y'
+            },
+            {
+              label: 'Net Profit ($)',
+              data: mProfit,
+              backgroundColor: 'rgba(16, 185, 129, 0.75)',
+              borderColor: '#10B981',
+              borderWidth: 1,
+              borderRadius: 6,
+              yAxisID: 'y'
+            },
+            {
+              type: 'line',
+              label: 'Gross Margin (%)',
+              data: mMargin,
+              borderColor: '#F59E0B',
+              backgroundColor: '#F59E0B',
+              borderWidth: 2.5,
+              pointRadius: 3,
+              tension: 0.35,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } },
+            tooltip: {
+              backgroundColor: '#0F172A',
+              borderColor: 'rgba(56, 189, 248, 0.4)',
+              borderWidth: 1
+            }
+          },
+          scales: {
+            x: { grid: { color: 'rgba(148,163,184,0.08)' } },
+            y: {
+              position: 'left',
+              grid: { color: 'rgba(148,163,184,0.08)' },
+              ticks: { callback: v => '$' + (v / 1000).toFixed(0) + 'k' }
+            },
+            y1: {
+              position: 'right',
+              min: 30,
+              max: 50,
+              grid: { drawOnChartArea: false },
+              ticks: { callback: v => v + '%' }
+            }
+          }
+        }
+      });
+
+      // 2. Status Doughnut Chart (Interactive Click Filter)
+      const statusMap = {};
+      filteredData.forEach(r => {
+        statusMap[r.st] = (statusMap[r.st] || 0) + r.s;
+      });
+      const statusLabels = Object.keys(statusMap).sort((a, b) => statusMap[b] - statusMap[a]);
+      const statusColors = {
+        'Shipped': '#10B981',
+        'Cancelled': '#F43F5E',
+        'On Hold': '#F59E0B',
+        'In Process': '#38BDF8',
+        'Resolved': '#818CF8',
+        'Disputed': '#A855F7'
+      };
+
+      if (charts.status) charts.status.destroy();
+      charts.status = new Chart(document.getElementById('statusChart'), {
+        type: 'doughnut',
+        data: {
+          labels: statusLabels,
+          datasets: [{
+            data: statusLabels.map(s => statusMap[s]),
+            backgroundColor: statusLabels.map(s => statusColors[s] || '#64748B'),
+            borderColor: '#0F172A',
+            borderWidth: 3,
+            hoverOffset: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '64%',
+          onClick: (_, elements) => {
+            if (elements.length > 0) {
+              const clickedStatus = statusLabels[elements[0].index];
+              const sel = document.getElementById('statusFilter');
+              sel.value = sel.value === clickedStatus ? 'ALL' : clickedStatus;
+              applyFilters();
+            }
+          },
+          plugins: {
+            legend: { position: 'bottom', labels: { usePointStyle: true, padding: 14 } },
+            tooltip: {
+              callbacks: {
+                label: ctx => ` ${ctx.label}: ${fmtCurrency(ctx.raw)}`
+              }
+            }
+          }
+        }
+      });
+
+      // 3. Sales Rep Efficiency Bubble Chart
+      const repStats = {};
+      filteredData.forEach(r => {
+        if (!repStats[r.rep]) repStats[r.rep] = { orders: 0, sales: 0, profit: 0 };
+        repStats[r.rep].orders += 1;
+        repStats[r.rep].sales += r.s;
+        repStats[r.rep].profit += r.p;
+      });
+      const maxProfit = Math.max(...Object.values(repStats).map(x => x.profit), 1);
+      const bubblePoints = Object.entries(repStats).map(([name, st]) => ({
+        x: st.orders,
+        y: +(st.sales / st.orders).toFixed(0),
+        r: Math.max(6, Math.sqrt(st.profit / maxProfit) * 24),
+        repName: name,
+        totalProfit: st.profit,
+        totalSales: st.sales
+      }));
+
+      if (charts.rep) charts.rep.destroy();
+      charts.rep = new Chart(document.getElementById('repMatrixChart'), {
+        type: 'bubble',
+        data: {
+          datasets: [{
+            label: 'Sales Representatives',
+            data: bubblePoints,
+            backgroundColor: 'rgba(129, 140, 248, 0.55)',
+            borderColor: '#38BDF8',
+            borderWidth: 1.5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (_, elements) => {
+            if (elements.length > 0) {
+              const pt = bubblePoints[elements[0].index];
+              const sel = document.getElementById('repFilter');
+              sel.value = sel.value === pt.repName ? 'ALL' : pt.repName;
+              applyFilters();
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: ctx => {
+                  const d = ctx.raw;
+                  return [
+                    `Rep: ${d.repName}`,
+                    `Orders: ${d.x} | AOV: ${fmtCurrency(d.y)}`,
+                    `Total Profit: ${fmtCurrency(d.totalProfit)}`
+                  ];
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              title: { display: true, text: 'Order Volume (# of Orders)', color: '#94A3B8' },
+              grid: { color: 'rgba(148,163,184,0.08)' }
+            },
+            y: {
+              title: { display: true, text: 'Avg Order Value ($)', color: '#94A3B8' },
+              grid: { color: 'rgba(148,163,184,0.08)' },
+              ticks: { callback: v => '$' + (v / 1000).toFixed(0) + 'k' }
+            }
+          }
+        }
+      });
+
+      // 4. Top 10 Countries Horizontal Bar Chart
+      const countryStats = {};
+      filteredData.forEach(r => {
+        if (!countryStats[r.co]) countryStats[r.co] = { s: 0, p: 0 };
+        countryStats[r.co].s += r.s;
+        countryStats[r.co].p += r.p;
+      });
+      const topCountries = Object.entries(countryStats)
+        .sort((a, b) => b[1].s - a[1].s)
+        .slice(0, 10);
+
+      if (charts.country) charts.country.destroy();
+      charts.country = new Chart(document.getElementById('countryChart'), {
+        type: 'bar',
+        data: {
+          labels: topCountries.map(c => c[0]),
+          datasets: [
+            {
+              label: 'Gross Sales ($)',
+              data: topCountries.map(c => c[1].s),
+              backgroundColor: 'rgba(56, 189, 248, 0.72)',
+              borderRadius: 5
+            },
+            {
+              label: 'Net Profit ($)',
+              data: topCountries.map(c => c[1].p),
+              backgroundColor: 'rgba(168, 85, 247, 0.78)',
+              borderRadius: 5
+            }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (_, elements) => {
+            if (elements.length > 0) {
+              const clickedCountry = topCountries[elements[0].index][0];
+              const sel = document.getElementById('countryFilter');
+              sel.value = sel.value === clickedCountry ? 'ALL' : clickedCountry;
+              applyFilters();
+            }
+          },
+          plugins: {
+            legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } }
+          },
+          scales: {
+            x: {
+              grid: { color: 'rgba(148,163,184,0.08)' },
+              ticks: { callback: v => '$' + (v / 1000).toFixed(0) + 'k' }
+            },
+            y: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function updateSimulator() {
+      const marginLiftPct = parseFloat(document.getElementById('simMarginSlider').value);
+      const recoveryRate = parseFloat(document.getElementById('simRecoverySlider').value) / 100;
+
+      document.getElementById('simMarginVal').textContent = (marginLiftPct >= 0 ? '+' : '') + marginLiftPct.toFixed(1) + '%';
+      document.getElementById('simRecoveryVal').textContent = Math.round(recoveryRate * 100) + '%';
+
+      const baseSales = filteredData.reduce((acc, r) => acc + r.s, 0);
+      const baseProfit = filteredData.reduce((acc, r) => acc + r.p, 0);
+      const baseMargin = baseSales > 0 ? baseProfit / baseSales : 0;
+
+      const atRiskOrders = filteredData.filter(r => ['Cancelled', 'On Hold', 'Disputed'].includes(r.st));
+      const atRiskSales = atRiskOrders.reduce((acc, r) => acc + r.s, 0);
+      const atRiskProfit = atRiskOrders.reduce((acc, r) => acc + r.p, 0);
+
+      const recoveredRev = atRiskSales * recoveryRate;
+      const recoveredProfit = atRiskProfit * recoveryRate;
+      const liftProfit = (baseSales + recoveredRev) * (marginLiftPct / 100);
+
+      const newTotalSales = baseSales + recoveredRev;
+      const newTotalProfit = baseProfit + recoveredProfit + liftProfit;
+      const profitDelta = newTotalProfit - baseProfit;
+      const newMarginPct = newTotalSales > 0 ? (newTotalProfit / newTotalSales) * 100 : 0;
+
+      document.getElementById('simProfitDelta').textContent = (profitDelta >= 0 ? '+' : '') + fmtCurrency(profitDelta);
+      document.getElementById('simNewProfit').textContent = fmtCurrency(newTotalProfit);
+      document.getElementById('simRecoveredRev').textContent = '+' + fmtCurrency(recoveredRev);
+      document.getElementById('simNewMargin').textContent = newMarginPct.toFixed(1) + '%';
+    }
+
+    function sortTable(col) {
+      if (sortCol === col) {
+        sortAsc = !sortAsc;
+      } else {
+        sortCol = col;
+        sortAsc = false;
+      }
+      renderTable();
+    }
+
+    function renderTable() {
+      const q = document.getElementById('tableSearch').value.trim().toLowerCase();
+      let rows = filteredData.filter(r => {
+        if (!q) return true;
+        return String(r.id).includes(q) ||
+               String(r.c).includes(q) ||
+               r.co.toLowerCase().includes(q) ||
+               r.rep.toLowerCase().includes(q) ||
+               r.st.toLowerCase().includes(q);
+      });
+
+      rows.sort((a, b) => {
+        let va = sortCol === 'm' ? (a.s > 0 ? a.p / a.s : 0) : a[sortCol];
+        let vb = sortCol === 'm' ? (b.s > 0 ? b.p / b.s : 0) : b[sortCol];
+        if (typeof va === 'string') return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+        return sortAsc ? va - vb : vb - va;
+      });
+
+      const displayRows = rows.slice(0, 60);
+      document.getElementById('tableCountLabel').textContent =
+        `Showing ${displayRows.length} of ${rows.length} matching orders`;
+
+      const tbody = document.getElementById('ordersTableBody');
+      tbody.innerHTML = displayRows.map(r => {
+        const m = r.s > 0 ? ((r.p / r.s) * 100).toFixed(1) : '0.0';
+        const stClass = 'st-' + r.st.replace(/\s+/g, '');
+        return `
+          <tr>
+            <td><strong>#${r.id}</strong></td>
+            <td>${r.d}</td>
+            <td><span class="status-pill ${stClass}">${r.st}</span></td>
+            <td>${r.c}</td>
+            <td>${r.co}</td>
+            <td>${r.rep}</td>
+            <td>${fmtCurrencyExact(r.s)}</td>
+            <td style="color:var(--text-secondary)">${fmtCurrencyExact(r.cost)}</td>
+            <td style="color:var(--accent-emerald); font-weight:600">${fmtCurrencyExact(r.p)}</td>
+            <td>${m}%</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function exportFilteredCSV() {
+      const headers = ['orderNumber', 'orderDate', 'status', 'customerNumber', 'country', 'salesRep', 'totalSales', 'totalCost', 'totalProfit'];
+      const csvLines = [headers.join(',')];
+      filteredData.forEach(r => {
+        csvLines.push([
+          r.id, r.d, `"${r.st}"`, r.c, `"${r.co}"`, `"${r.rep}"`, r.s, r.cost, r.p
+        ].join(','));
+      });
+      const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'classicmodels_filtered_export.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Dynamic CSV Upload Handler
+    document.getElementById('csvFileInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        const lines = evt.target.result.split(/\r?\n/).filter(l => l.trim());
+        const headers = lines[0].split(',').map(h => h.trim().replace(/^"|"$/g, ''));
+        const idx = (name) => headers.findIndex(h => h.toLowerCase() === name.toLowerCase());
+
+        const iId = idx('orderNumber');
+        const iDate = idx('orderDate');
+        const iSt = idx('status');
+        const iCust = idx('customerNumber');
+        const iCo = idx('country');
+        const iRep = idx('salesRep');
+        const iSales = idx('totalSales');
+        const iCost = idx('totalCost');
+        const iProfit = idx('totalProfit');
+
+        if (iSales === -1 || iDate === -1) {
+          alert('CSV must contain ClassicModels order summary columns (orderNumber, orderDate, status, customerNumber, country, salesRep, totalSales, totalCost, totalProfit).');
+          return;
+        }
+
+        const parsed = [];
+        for (let i = 1; i < lines.length; i++) {
+          const cols = lines[i].match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || lines[i].split(',');
+          const clean = (v) => (v || '').replace(/^"|"$/g, '').trim();
+          parsed.push({
+            id: parseInt(clean(cols[iId]), 10) || i,
+            d: clean(cols[iDate]),
+            st: clean(cols[iSt]) || 'Shipped',
+            c: parseInt(clean(cols[iCust]), 10) || 0,
+            co: clean(cols[iCo]) || 'Unknown',
+            rep: clean(cols[iRep]) || 'Unassigned',
+            s: parseFloat(clean(cols[iSales])) || 0,
+            cost: parseFloat(clean(cols[iCost])) || 0,
+            p: parseFloat(clean(cols[iProfit])) || 0
+          });
+        }
+        rawData = parsed;
+        document.getElementById('datasetSubtitle').textContent = `Loaded ${file.name} (${rawData.length} Orders)`;
+        populateFilters();
+        resetFilters();
+      };
+      reader.readAsText(file);
+    });
+
+    // Event Listeners
+    ['yearFilter', 'quarterFilter', 'statusFilter', 'countryFilter', 'repFilter'].forEach(id => {
+      document.getElementById(id).addEventListener('change', applyFilters);
+    });
+    document.getElementById('simMarginSlider').addEventListener('input', updateSimulator);
+    document.getElementById('simRecoverySlider').addEventListener('input', updateSimulator);
+    document.getElementById('tableSearch').addEventListener('input', renderTable);
+
+    // Initialize
+    populateFilters();
+    applyFilters();
+  </script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+table customers
+	lineageTag: a804b9b4-fbe6-4add-8204-54d532af36e8
+
+	column customerNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 70c7db38-f450-40a0-848a-f6f1b62e5a27
+		summarizeBy: none
+		sourceColumn: customerNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column customerName
+		dataType: string
+		lineageTag: 6f6f2a6e-7455-4e90-b532-3707a2057c3c
+		summarizeBy: none
+		sourceColumn: customerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column contactLastName
+		dataType: string
+		lineageTag: 6676f2f4-b174-466e-9060-bb7b55af0d9d
+		summarizeBy: none
+		sourceColumn: contactLastName
+
+		annotation SummarizationSetBy = Automatic
+
+	column contactFirstName
+		dataType: string
+		lineageTag: 7f372a7b-5a14-41bd-a828-06872fbc50e8
+		summarizeBy: none
+		sourceColumn: contactFirstName
+
+		annotation SummarizationSetBy = Automatic
+
+	column phone
+		dataType: string
+		lineageTag: 31900b10-47b4-4f01-8253-bc0faa351e52
+		summarizeBy: none
+		sourceColumn: phone
+
+		annotation SummarizationSetBy = Automatic
+
+	column addressLine1
+		dataType: string
+		lineageTag: 0ae87362-79d1-4eed-874f-e29d9f508388
+		summarizeBy: none
+		sourceColumn: addressLine1
+
+		annotation SummarizationSetBy = Automatic
+
+	column addressLine2
+		dataType: string
+		lineageTag: 071d4310-7284-4672-83c7-6e26515e222f
+		summarizeBy: none
+		sourceColumn: addressLine2
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: ad34ffd5-6627-4e01-a731-ba2be24853d6
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: a3ab321e-349f-45f1-9943-72c7d0ef7eb7
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column postalCode
+		dataType: string
+		lineageTag: a51fd768-10a8-4e6e-9790-1c594b756d20
+		summarizeBy: none
+		sourceColumn: postalCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: fce168c6-0d3b-4c9a-9e87-547b183cb425
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column salesRepEmployeeNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 39b5badb-d3b2-48af-8e3e-b3a8154b063e
+		summarizeBy: none
+		sourceColumn: salesRepEmployeeNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column creditLimit
+		dataType: double
+		lineageTag: f3547c47-224a-4c91-aab1-1987c11a1f25
+		summarizeBy: sum
+		sourceColumn: creditLimit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Credit Tier' =
+			
+			SWITCH (
+			    TRUE (),
+			    customers[creditLimit] = 0, "No Credit",
+			    customers[creditLimit] < 50000, "Standard",
+			    customers[creditLimit] < 100000, "Silver",
+			    "Gold"
+			)
+		lineageTag: b21fb009-6bb9-4d32-9e2c-9ae55e2fbd68
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition customers = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("3.252.97.149", "classicmodels", [ReturnSingleDatabase=true]),
+				    classicmodels_customers = Source{[Schema="classicmodels",Item="customers"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(classicmodels_customers,{"classicmodels.employees", "classicmodels.orders", "classicmodels.payments"})
+				in
+				    #"Removed Columns"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
