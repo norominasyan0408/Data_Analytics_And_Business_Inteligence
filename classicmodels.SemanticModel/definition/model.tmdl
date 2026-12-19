@@ -1,0 +1,33 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["crime_incidents_messy","orders","payments","products","orderdetails","customers","offices","employees","_measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table crime_incidents_messy
+ref table DateTableTemplate_22d63e8c-b53d-4ca8-a9b0-04133f014e04
+ref table LocalDateTable_63f9196a-3300-4c68-90de-52df0a3e83ec
+ref table orders
+ref table LocalDateTable_179c052e-5a58-4c4d-afec-cba1fd427bac
+ref table LocalDateTable_6a77868c-f025-4419-bcef-8575c796ff6c
+ref table payments
+ref table LocalDateTable_aadf6149-7ad3-455d-9d08-cd023ec01b8e
+ref table products
+ref table orderdetails
+ref table customers
+ref table offices
+ref table employees
+ref table Dim_Calendar
+ref table _measures
+
+ref cultureInfo en-US
+

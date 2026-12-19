@@ -1,0 +1,84 @@
+table Dim_Calendar
+	lineageTag: 9a5cd725-3ea1-4f40-99ab-92c0eb10a005
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: b9f57685-56ca-4ab2-9e2a-a6ea85cad9d7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: 6dbaf8f2-b808-48e6-b061-fb3daa15523a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		lineageTag: 19553db6-f506-4755-bf8c-ddcdc0f6ecdd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		formatString: 0
+		lineageTag: 06b22cf2-14a1-4207-9c53-db2d0f794f95
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		lineageTag: db925813-dfc1-4882-b264-0f5696f050d1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year-Month
+		lineageTag: c585034c-71cd-42af-bf8d-ada6d93a5bb4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year-Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonthSort
+		formatString: 0
+		lineageTag: 3d49bf45-98e3-4171-9237-8fa3c52847bf
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [YearMonthSort]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Calendar = calculated
+		mode: import
+		source =
+				
+				VAR MinYear = YEAR ( MIN ( 'orders'[orderDate] ) )
+				VAR MaxYear = YEAR ( MAX ( 'orders'[orderDate] ) )
+				RETURN
+				ADDCOLUMNS (
+				    CALENDAR ( DATE ( MinYear, 1, 1 ), DATE ( MaxYear, 12, 31 ) ),
+				    "Year", YEAR ( [Date] ),
+				    "Quarter", "Q" & QUARTER ( [Date] ),
+				    "Month Number", MONTH ( [Date] ),
+				    "Month Name", FORMAT ( [Date], "MMMM" ),
+				    "Year-Month", FORMAT ( [Date], "YYYY-MM" ),
+				    "YearMonthSort", YEAR ( [Date] ) * 100 + MONTH ( [Date] )
+				)
+
+	annotation PBI_Id = b1a0f9930fff4360a7bf8f4d006036f0
+

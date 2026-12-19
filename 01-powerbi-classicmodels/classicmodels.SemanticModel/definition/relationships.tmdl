@@ -1,0 +1,56 @@
+relationship 24f5b5a0-678c-4ad6-859b-856aac90fe5a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: crime_incidents_messy.incident_datetime
+	toColumn: LocalDateTable_63f9196a-3300-4c68-90de-52df0a3e83ec.Date
+
+relationship 5599be2d-200e-41ba-98bf-3cce52c0e06e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: orders.requiredDate
+	toColumn: LocalDateTable_179c052e-5a58-4c4d-afec-cba1fd427bac.Date
+
+relationship dfedaa96-39c1-4b8e-9ce7-ae852cac7973
+	joinOnDateBehavior: datePartOnly
+	fromColumn: orders.shippedDate
+	toColumn: LocalDateTable_6a77868c-f025-4419-bcef-8575c796ff6c.Date
+
+relationship ebf3dc17-3531-4ab5-baac-5159591b06ac
+	joinOnDateBehavior: datePartOnly
+	fromColumn: payments.paymentDate
+	toColumn: LocalDateTable_aadf6149-7ad3-455d-9d08-cd023ec01b8e.Date
+
+relationship c23c7381-1969-47d4-8d5e-4146a1235ef6
+	fromColumn: orderdetails.orderNumber
+	toColumn: orders.orderNumber
+
+	annotation PBI_IsFromSource = FS
+
+relationship 87b6f954-3e01-4a66-b0c8-184c74ecb7a0
+	fromColumn: orderdetails.productCode
+	toColumn: products.productCode
+
+	annotation PBI_IsFromSource = FS
+
+relationship 2b0c95e4-75dd-48d8-865f-d0b12d2cbcd2
+	fromColumn: customers.salesRepEmployeeNumber
+	toColumn: employees.employeeNumber
+
+	annotation PBI_IsFromSource = FS
+
+relationship ece7bbfe-0452-4173-be0c-64103e7ceba7
+	fromColumn: employees.officeCode
+	toColumn: offices.officeCode
+
+	annotation PBI_IsFromSource = FS
+
+relationship b7b512a4-b2a1-9483-5fca-e3c9a9760e2c
+	fromColumn: orders.customerNumber
+	toColumn: customers.customerNumber
+
+relationship 20613d5a-5960-c888-bffd-0309556c98e9
+	fromColumn: payments.customerNumber
+	toColumn: customers.customerNumber
+
+relationship fea955a5-98e1-10ac-9e5e-44615d2042af
+	fromColumn: orders.orderDate
+	toColumn: Dim_Calendar.Date
+
