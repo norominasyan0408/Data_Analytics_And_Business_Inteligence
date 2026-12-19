@@ -1,0 +1,54 @@
+{
+  "movies": [
+    {
+      "id": "1",
+      "title": "Interstellar",
+      "genre": "Ֆանտաստիկա",
+      "duration": 169,
+      "status": "watched",
+      "rating": 9,
+      "note": "Երաժշտությունը՝ Հանս Ցիմեր",
+      "createdAt": "2026-11-02T18:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "title": "Spirited Away",
+      "genre": "Անիմացիա",
+      "duration": 125,
+      "status": "watched",
+      "rating": 10,
+      "note": "",
+      "createdAt": "2026-11-10T19:30:00.000Z"
+    },
+    {
+      "id": "3",
+      "title": "Amélie",
+      "genre": "Կատակերգություն",
+      "duration": 122,
+      "status": "watched",
+      "rating": 8,
+      "note": "",
+      "createdAt": "2026-11-18T20:00:00.000Z"
+    },
+    {
+      "id": "4",
+      "title": "Parasite",
+      "genre": "Թրիլեր",
+      "duration": 132,
+      "status": "watchlist",
+      "rating": null,
+      "note": "Խորհուրդ տվեց ընկերս",
+      "createdAt": "2026-12-01T17:15:00.000Z"
+    },
+    {
+      "id": "5",
+      "title": "The Godfather",
+      "genre": "Դրամա",
+      "duration": 175,
+      "status": "watchlist",
+      "rating": null,
+      "note": "",
+      "createdAt": "2026-12-05T21:00:00.000Z"
+    }
+  ]
+}
