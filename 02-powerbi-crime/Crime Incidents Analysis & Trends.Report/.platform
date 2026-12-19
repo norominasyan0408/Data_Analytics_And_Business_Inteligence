@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Crime Incidents Analysis & Trends"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d1df7365-deb7-4b23-80e4-0168e7f2d976"
+  }
+}

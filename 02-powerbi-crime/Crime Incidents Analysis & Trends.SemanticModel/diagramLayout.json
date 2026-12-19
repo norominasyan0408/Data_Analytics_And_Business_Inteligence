@@ -1,0 +1,250 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 1366.2278648255005,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1677.04447341536,
+            "y": 463.90717600000016
+          },
+          "nodeIndex": "crime_incidents_messy",
+          "nodeLineageTag": "3ee4566e-aec5-4eb0-a979-0d04286cf67a",
+          "size": {
+            "height": 444,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 852.36163941535983,
+            "y": 215.25
+          },
+          "nodeIndex": "payments",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 100.12005827245363
+          },
+          "nodeIndex": "products",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 618.36163941535983,
+            "y": 158.37994172754637
+          },
+          "nodeIndex": "orders",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 334.18475118062986,
+            "y": 169.05494909511006
+          },
+          "nodeIndex": "orderdetails",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 2185.7446894300538,
+            "y": 51.757444610201475
+          },
+          "nodeIndex": "offices",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1901.563200608545,
+            "y": 96.602142570045686
+          },
+          "nodeIndex": "employees",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1617.3616394153598,
+            "y": 79.7425553897985
+          },
+          "nodeIndex": "customers",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 2419.7446894300538,
+            "y": 165.75
+          },
+          "nodeIndex": "Dim_Calendar",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 2703.7446894300538,
+            "y": 213.75
+          },
+          "nodeIndex": "_measures",
+          "nodeLineageTag": "7c7ec183-2f36-4e24-8add-32b28bb89fbc",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 9
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 56.447393005377741,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 1,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 792.71604361393088,
+            "y": 0
+          },
+          "nodeIndex": "customers",
+          "nodeLineageTag": "a804b9b4-fbe6-4add-8204-54d532af36e8",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 449.1028524290461,
+            "y": 0
+          },
+          "nodeIndex": "employees",
+          "nodeLineageTag": "4f4c0e07-83bb-44f6-9d1c-c00d15262d42",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 407.91091867722173,
+            "y": 377.72148613168054
+          },
+          "nodeIndex": "offices",
+          "nodeLineageTag": "9fd2f358-268e-4ca6-a6c3-7b8db2371648",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 1417.6910881640092,
+            "y": 268.10301288367538
+          },
+          "nodeIndex": "orderdetails",
+          "nodeLineageTag": "1595cb91-bc16-48d6-9881-0bd7252ace34",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1161.9639740094194,
+            "y": 0
+          },
+          "nodeIndex": "orders",
+          "nodeLineageTag": "7672532e-23ac-4fee-ae42-cd59cc886b34",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 781.4225830182603,
+            "y": 476.59891245695593
+          },
+          "nodeIndex": "payments",
+          "nodeLineageTag": "cd00de19-3d62-4b4c-9975-e357980cb2d5",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1091.243793080534,
+            "y": 422.62543902845363
+          },
+          "nodeIndex": "products",
+          "nodeLineageTag": "77f23548-acb4-4d11-9aec-59ed63e9d591",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 5
+        }
+      ],
+      "name": "Layout 1",
+      "zoomValue": 34.00132082258736,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}
